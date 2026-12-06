@@ -715,19 +715,12 @@ export const LabCanvas3D: React.FC<LabCanvas3DProps> = ({
                 type="button"
                 onClick={() => onSelectHotspot(isSelected ? '' : spot.id)}
                 style={{ left: 0, top: 0, opacity: 0 }}
-                className={`pointer-events-auto absolute flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-extrabold shadow-md transition-colors whitespace-nowrap sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs ${
+                className={`pointer-events-auto absolute flex items-center rounded-xl border px-2.5 py-1 text-[11px] font-extrabold shadow-md transition-colors whitespace-nowrap sm:px-3 sm:py-1.5 sm:text-xs ${
                   isSelected
                     ? 'border-sky-800 bg-sky-700 text-white'
                     : 'border-slate-300 bg-white/95 text-slate-900 hover:border-sky-500 hover:bg-sky-50'
                 }`}
               >
-                <span
-                  className={`inline-flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-extrabold ${
-                    isSelected ? 'bg-white text-sky-800' : 'bg-sky-100 text-sky-800'
-                  }`}
-                >
-                  ?
-                </span>
                 <span>{spot.label}</span>
               </button>
             </React.Fragment>
