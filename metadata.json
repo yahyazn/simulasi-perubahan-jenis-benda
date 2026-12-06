@@ -1,0 +1,6 @@
+{
+  "name": "Ekspedisi Wujud Benda — Lab Sains Cilik",
+  "description": "Media pembelajaran sains interaktif berbasis eksplorasi dan simulasi 3D tentang perubahan wujud benda untuk murid kelas 4 SD/MI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
