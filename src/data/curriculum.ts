@@ -2,12 +2,12 @@ import { LearningMilestone, MatterStateInfo } from '../types/science';
 
 export const LEARNING_OUTCOME_CP = {
   student: {
-    heading: 'Misi Besar Penjelajah Sains Kelas 4',
+    heading: 'Misi Penjelajah Sains',
     summary:
       'Kamu akan menyelidiki bagaimana benda padat, cair, dan gas di sekitarmu bisa berubah wujud dan bentuk saat dipanaskan atau didinginkan.',
   },
   teacher: {
-    heading: 'Capaian Pembelajaran IPAS Fase B (Kelas 4 SD/MI)',
+    heading: 'Misi Penjelajah Sains',
     summary:
       'Peserta didik mengidentifikasi wujud zat (padat, cair, gas), menganalisis proses perubahan wujud zat akibat penyerapan atau pelepasan kalor, serta mengaitkannya dengan peristiwa sehari-hari melalui pengamatan dan eksperimen sederhana.',
   },

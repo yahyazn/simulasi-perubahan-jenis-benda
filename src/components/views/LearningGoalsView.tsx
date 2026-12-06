@@ -17,7 +17,6 @@ export const LearningGoalsView: React.FC<LearningGoalsViewProps> = ({ onNavigate
         {/* Header + Segmented Toggle */}
         <section className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div className="space-y-2">
-            <p className="text-sm font-bold text-sky-900">Kurikulum IPAS Kelas 4 SD/MI</p>
             <h1 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
               Tujuan &amp; Capaian Belajar
             </h1>

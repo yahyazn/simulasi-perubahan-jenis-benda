@@ -80,9 +80,6 @@ export const ExpeditionMapView: React.FC<ExpeditionMapViewProps> = ({
           {/* Left Hero: Title, description & 4 neatly aligned action buttons */}
           <div className="flex min-w-0 flex-col justify-between space-y-6 lg:col-span-6">
             <div className="space-y-4">
-              <p className="text-sm font-extrabold tracking-wide text-sky-900">
-                ADVEN MATTER · IPAS Kelas 4 SD/MI
-              </p>
               <h1 className="font-display text-3xl font-extrabold leading-tight text-slate-900 sm:text-5xl [text-wrap:balance]">
                 Jelajahi Rahasia Benda Berubah Wujud
               </h1>
@@ -92,12 +89,12 @@ export const ExpeditionMapView: React.FC<ExpeditionMapViewProps> = ({
               </p>
             </div>
 
-            {/* Unified 2x2 / 4-column button bar so no button ever orphans */}
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+            {/* Unified 2x2 button bar so no button ever orphans */}
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => onEnterStation(frontierStationId)}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl bg-sky-600 px-2.5 py-2.5 text-xs font-extrabold text-white shadow-md transition-transform hover:-translate-y-0.5 hover:bg-sky-700 whitespace-nowrap sm:min-h-[52px] sm:gap-2 sm:px-3.5 sm:py-3 sm:text-sm"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl bg-sky-600 px-2.5 py-2.5 text-xs font-extrabold text-white shadow-md transition-transform hover:-translate-y-0.5 hover:bg-sky-700 text-center leading-tight sm:min-h-[52px] sm:gap-2 sm:px-3.5 sm:py-3 sm:text-sm"
               >
                 <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Mulai Eksplorasi</span>
@@ -106,7 +103,7 @@ export const ExpeditionMapView: React.FC<ExpeditionMapViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('materi')}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-sky-200 bg-white/95 px-2.5 py-2.5 text-xs font-bold text-slate-900 shadow-sm transition-colors hover:border-sky-400 hover:bg-sky-50 whitespace-nowrap sm:min-h-[52px] sm:gap-2 sm:px-3.5 sm:py-3 sm:text-sm"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-sky-200 bg-white/95 px-2.5 py-2.5 text-xs font-bold text-slate-900 shadow-sm transition-colors hover:border-sky-400 hover:bg-sky-50 text-center leading-tight sm:min-h-[52px] sm:gap-2 sm:px-3.5 sm:py-3 sm:text-sm"
               >
                 <BookOpen className="h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
                 <span>Materi</span>
@@ -115,7 +112,7 @@ export const ExpeditionMapView: React.FC<ExpeditionMapViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenBadges}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-orange-200 bg-orange-50/95 px-2.5 py-2.5 text-xs font-bold text-orange-950 shadow-sm transition-colors hover:border-orange-400 hover:bg-orange-100 whitespace-nowrap sm:min-h-[52px] sm:gap-2 sm:px-3.5 sm:py-3 sm:text-sm"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-orange-200 bg-orange-50/95 px-2.5 py-2.5 text-xs font-bold text-orange-950 shadow-sm transition-colors hover:border-orange-400 hover:bg-orange-100 text-center leading-tight sm:min-h-[52px] sm:gap-2 sm:px-3.5 sm:py-3 sm:text-sm"
               >
                 <Award className="h-4 w-4 shrink-0 text-orange-600" aria-hidden="true" />
                 <span>Lencana</span>
@@ -124,7 +121,7 @@ export const ExpeditionMapView: React.FC<ExpeditionMapViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('capaian')}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-sky-200 bg-white/95 px-2.5 py-2.5 text-xs font-bold text-slate-900 shadow-sm transition-colors hover:border-sky-400 hover:bg-sky-50 whitespace-nowrap sm:min-h-[52px] sm:gap-2 sm:px-3.5 sm:py-3 sm:text-sm"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-sky-200 bg-white/95 px-2.5 py-2.5 text-xs font-bold text-slate-900 shadow-sm transition-colors hover:border-sky-400 hover:bg-sky-50 text-center leading-tight sm:min-h-[52px] sm:gap-2 sm:px-3.5 sm:py-3 sm:text-sm"
               >
                 <Target className="h-4 w-4 shrink-0 text-sky-700" aria-hidden="true" />
                 <span>CP &amp; TP</span>
