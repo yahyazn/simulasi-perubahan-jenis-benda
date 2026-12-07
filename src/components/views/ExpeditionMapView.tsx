@@ -8,17 +8,17 @@ import {
   FlaskConical,
   Snowflake,
   Target,
-  CheckCircle2,
   Lock,
 } from 'lucide-react';
 import {
   PHASE_CHANGE_STATIONS,
+  STATION_MAP,
   getNextUnlockedStationId,
   getPreviousStation,
   isStationUnlocked,
 } from '../../data/phaseChanges';
 import { AppView, MatterStateId, PhaseChangeId } from '../../types/science';
-import { StationIllustration } from '../common/ScienceIcons';
+import { ExpeditionTrailMap } from './ExpeditionTrailMap';
 
 interface ExpeditionMapViewProps {
   completedStations: PhaseChangeId[];
@@ -27,12 +27,6 @@ interface ExpeditionMapViewProps {
   onNavigate: (view: AppView) => void;
   onOpenBadges: () => void;
 }
-
-const STATE_LABEL: Record<string, string> = {
-  padat: 'Padat',
-  cair: 'Cair',
-  gas: 'Gas',
-};
 
 const MATTER_HIGHLIGHT: Record<
   MatterStateId,
@@ -328,122 +322,20 @@ export const ExpeditionMapView: React.FC<ExpeditionMapViewProps> = ({
           </div>
         </section>
 
-        {/* Peta Stasiun Eksperimen 3D */}
-        <section aria-labelledby="peta-stasiun-heading" className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2
-                id="peta-stasiun-heading"
-                className="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl"
-              >
-                Peta 6 Stasiun Perubahan Wujud
-              </h2>
-              <p className="mt-1 text-sm text-slate-800 sm:text-base">
-                Ikuti urutan stasiun 1 sampai 6: selesaikan Tantangan Kilat untuk membuka lencana dan stasiun berikutnya.
-              </p>
-            </div>
-          </div>
-
-          {lockedNotice && (
-            <p
-              role="status"
-              className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-950 shadow-xs sm:text-sm"
-            >
-              {lockedNotice}
-            </p>
-          )}
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PHASE_CHANGE_STATIONS.map((station, index) => {
-              const isDone = completedStations.includes(station.id);
-              const unlocked = isStationUnlocked(station.id, completedStations);
-              const prevStation = getPreviousStation(station.id);
-              const isHeat = station.heatFlow === 'menyerap';
-
-              return (
-                <button
-                  key={station.id}
-                  type="button"
-                  aria-disabled={!unlocked}
-                  onClick={() => {
-                    if (!unlocked) {
-                      setLockedNotice(
-                        `Stasiun ${index + 1}. ${station.title} masih terkunci! Selesaikan Tantangan Kilat ${prevStation?.title ?? ''} dulu untuk membuka lencananya.`,
-                      );
-                      return;
-                    }
-                    setLockedNotice(null);
-                    onEnterStation(station.id);
-                  }}
-                  className={`group relative flex flex-col justify-between rounded-3xl border p-5 text-left shadow-sm transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 ${
-                    unlocked
-                      ? 'border-sky-200/90 bg-white/95 hover:-translate-y-1 hover:border-sky-400 hover:shadow-md'
-                      : 'cursor-not-allowed border-slate-200/90 bg-slate-100/90 opacity-85'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div
-                        className={`flex h-16 w-16 items-center justify-center rounded-2xl transition-transform duration-200 ${
-                          unlocked ? 'group-hover:scale-105' : 'grayscale opacity-70'
-                        }`}
-                        style={{ backgroundColor: station.softBgHex }}
-                      >
-                        <StationIllustration id={station.id} className="h-12 w-12" />
-                      </div>
-
-                      <div className="text-right">
-                        <span className="font-mono-tabular text-xs font-extrabold text-sky-800">
-                          Urutan {index + 1}
-                        </span>
-                        {isDone ? (
-                          <div className="mt-1 flex items-center justify-end gap-1 text-xs font-bold text-emerald-700">
-                            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                            <span>Lencana Terbuka</span>
-                          </div>
-                        ) : !unlocked ? (
-                          <div className="mt-1 flex items-center justify-end gap-1 text-xs font-bold text-slate-500">
-                            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Terkunci</span>
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
-
-                    <h3 className="font-display mt-4 text-xl font-extrabold text-slate-900">
-                      {index + 1}. {station.title}
-                    </h3>
-                    <p className="mt-1 text-xs font-bold text-slate-600">
-                      {STATE_LABEL[station.fromState]} → {STATE_LABEL[station.toState]}
-                      <span className="mx-1.5" aria-hidden="true">·</span>
-                      <span className={isHeat ? 'text-orange-700' : 'text-sky-700'}>
-                        {station.heatLabel}
-                      </span>
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
-                      {station.shortDefinition}
-                    </p>
-                  </div>
-
-                  {unlocked ? (
-                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-sm font-bold text-sky-700">
-                      <span>{isDone ? 'Ulangi Simulasi 3D' : 'Buka Simulasi 3D'}</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  ) : (
-                    <div className="mt-5 flex items-center gap-1.5 border-t border-slate-200/80 pt-3.5 text-xs font-bold text-slate-500">
-                      <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>Selesaikan Tantangan {prevStation?.title} dulu</span>
-                    </div>
-                  )}
-                </button>
+        <ExpeditionTrailMap
+          completedStations={completedStations}
+          lockedNotice={lockedNotice}
+          onSelectStation={(id, unlocked, orderNumber, prevTitle) => {
+            if (!unlocked) {
+              setLockedNotice(
+                `Stasiun ${orderNumber}. ${STATION_MAP[id].title} masih terkunci! Selesaikan Tantangan Kilat ${prevTitle ?? ''} dulu untuk membuka lencananya.`,
               );
-            })}
-          </div>
-        </section>
+              return;
+            }
+            setLockedNotice(null);
+            onEnterStation(id);
+          }}
+        />
       </div>
     </main>
   );
