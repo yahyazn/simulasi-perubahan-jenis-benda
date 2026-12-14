@@ -1,121 +1,154 @@
 import React, { useState } from 'react';
-import { ArrowRight, GraduationCap, Sparkles, Compass } from 'lucide-react';
+import { BookOpen, Sparkles } from 'lucide-react';
 import { LEARNING_MILESTONES, LEARNING_OUTCOME_CP } from '../../data/curriculum';
 import { AppView } from '../../types/science';
+import { CuteCardSticker, CuteStickerVariant } from '../common/CuteCardSticker';
 
 interface LearningGoalsViewProps {
-  onNavigate: (view: AppView) => void;
+  onNavigate?: (view: AppView) => void;
 }
 
-export const LearningGoalsView: React.FC<LearningGoalsViewProps> = ({ onNavigate }) => {
-  const [audienceMode, setAudienceMode] = useState<'student' | 'teacher'>('student');
-  const cp = audienceMode === 'student' ? LEARNING_OUTCOME_CP.student : LEARNING_OUTCOME_CP.teacher;
+const TP_VISUALS: Record<
+  string,
+  { src: string; alt: string; sticker: CuteStickerVariant }
+> = {
+  'tp-1': {
+    src: '/src/assets/images/tp1_identify_examples_1797257193063.jpg',
+    alt: 'Ilustrasi es loli meleleh, cokelat hangat menguap, dan es batu di nampan',
+    sticker: 'ice',
+  },
+  'tp-2': {
+    src: '/src/assets/images/tp2_compare_phenomena_1797257192553.jpg',
+    alt: 'Ilustrasi perbandingan es mencair dan kristal membeku dengan timbangan sains',
+    sticker: 'droplet',
+  },
+  'tp-3': {
+    src: '/src/assets/images/tp3_heat_kalor_1797257195285.jpg',
+    alt: 'Ilustrasi energi panas dan dingin memengaruhi termometer dan gelas ukur',
+    sticker: 'flame',
+  },
+  'tp-4': {
+    src: '/src/assets/images/tp4_evidence_observation_1797257192342.jpg',
+    alt: 'Ilustrasi kaca pembesar mengamati tetesan embun dan kristal salju di buku catatan',
+    sticker: 'flask',
+  },
+  'tp-5': {
+    src: '/src/assets/images/tp5_scientific_proof_1797257195332.jpg',
+    alt: 'Ilustrasi lampu ide sains, papan catatan, pensil, dan labu Erlenmeyer',
+    sticker: 'cloud',
+  },
+};
+
+export const LearningGoalsView: React.FC<LearningGoalsViewProps> = () => {
+  const cp = LEARNING_OUTCOME_CP.student;
+  const [failedImgs, setFailedImgs] = useState<Record<string, boolean>>({});
 
   return (
-    <main className="lab-sky-canvas min-h-[calc(100vh-61px)] px-4 pb-24 pt-8 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl space-y-10">
-        {/* Header + Segmented Toggle */}
-        <section className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div className="space-y-2">
-            <h1 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
-              Tujuan &amp; Capaian Belajar
-            </h1>
-          </div>
-
-          <div
-            className="inline-flex rounded-2xl border border-sky-200 bg-white p-1.5 shadow-sm self-start sm:self-auto"
-            role="tablist"
-            aria-label="Pilih gaya bahasa"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={audienceMode === 'student'}
-              onClick={() => setAudienceMode('student')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-colors whitespace-nowrap ${
-                audienceMode === 'student'
-                  ? 'bg-sky-600 text-white'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Compass className="h-4 w-4" aria-hidden="true" />
-              <span>Bahasa Siswa</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={audienceMode === 'teacher'}
-              onClick={() => setAudienceMode('teacher')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-colors whitespace-nowrap ${
-                audienceMode === 'teacher'
-                  ? 'bg-sky-600 text-white'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <GraduationCap className="h-4 w-4" aria-hidden="true" />
-              <span>Ringkasan Guru</span>
-            </button>
-          </div>
+    <main className="lab-sky-canvas relative z-10 min-h-[calc(100vh-61px)] px-4 pb-24 pt-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl space-y-8">
+        {/* Clean Header */}
+        <section>
+          <h1 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Tujuan &amp; Capaian Belajar
+          </h1>
         </section>
 
-        {/* Visual Capaian Pembelajaran Banner */}
-        <section className="rounded-3xl border border-sky-200 bg-white/95 p-6 shadow-sm sm:p-8">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
-              <Sparkles className="h-6 w-6" aria-hidden="true" />
+        {/* Capaian Pembelajaran Card with 3D Science Book Illustration + Cute Corner Buddy */}
+        <section className="relative rounded-3xl border border-sky-200/80 bg-white/95 p-5 shadow-sm sm:p-6">
+          <div className="absolute -right-2 -top-3 z-20 sm:-right-3 sm:-top-3">
+            <CuteCardSticker variant="atom" size="md" />
+          </div>
+
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+                <Sparkles className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <h2 className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl">
+                  {cp.heading}
+                </h2>
+                <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base">
+                  {cp.summary}
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="text-xs font-bold text-slate-500">
-                {audienceMode === 'student' ? 'Capaian Utama' : 'Capaian Pembelajaran (CP)'}
-              </p>
-              <h2 className="font-display mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
-                {cp.heading}
-              </h2>
-              <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-slate-700">
-                {cp.summary}
-              </p>
+
+            <div className="aspect-[4/3] w-32 shrink-0 overflow-hidden rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-100 via-sky-50 to-amber-50 sm:w-36">
+              {!failedImgs['cp'] ? (
+                <img
+                  src="/src/assets/images/card_learning_goals_science_1797256907018.jpg"
+                  alt="Ilustrasi buku sains terbuka dengan es batu, tetesan air, labu kaca, dan bintang capaian"
+                  referrerPolicy="no-referrer"
+                  onError={() => setFailedImgs((p) => ({ ...p, cp: true }))}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-3 text-center">
+                  <BookOpen className="h-8 w-8 text-sky-600" aria-hidden="true" />
+                  <span className="font-display text-xs font-extrabold text-slate-800">
+                    Capaian Sains
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </section>
 
-        {/* Visual Milestone Pathway (TP 1 - TP 3) */}
+        {/* Centered Tujuan Pembelajaran Cards (TP 1 - TP 5), Each With Illustration */}
         <section aria-labelledby="tp-pathway-heading" className="space-y-5">
-          <h2 id="tp-pathway-heading" className="font-display text-2xl font-extrabold text-slate-900">
-            Alur Langkah Pembelajaran
+          <h2
+            id="tp-pathway-heading"
+            className="font-display text-center text-xl font-extrabold text-slate-900 sm:text-left sm:text-2xl"
+          >
+            Tujuan Pembelajaran
           </h2>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            {LEARNING_MILESTONES.map((step, idx) => (
-              <div
-                key={step.id}
-                className="flex flex-col justify-between rounded-3xl border border-sky-200/80 bg-white/95 p-6 shadow-sm"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-2xl font-extrabold text-sky-600 font-mono-tabular">
-                      0{idx + 1}
-                    </span>
-                    <span className="text-xs font-bold text-slate-500">{step.code}</span>
-                  </div>
+          <div className="flex flex-wrap justify-center gap-5">
+            {LEARNING_MILESTONES.map((step) => {
+              const visual = TP_VISUALS[step.id];
+              const failed = Boolean(failedImgs[step.id]);
 
-                  <h3 className="font-display mt-3 text-lg font-extrabold text-slate-900">
-                    {audienceMode === 'student' ? step.studentTitle : step.teacherTitle}
+              return (
+                <article
+                  key={step.id}
+                  className="relative flex w-full flex-col rounded-3xl border border-sky-200/80 bg-white/95 p-5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.85rem)]"
+                >
+                  {visual && (
+                    <div className="absolute -right-2 -top-2.5 z-20">
+                      <CuteCardSticker variant={visual.sticker} size="sm" />
+                    </div>
+                  )}
+
+                  {visual && (
+                    <div className="mx-auto mb-3.5 aspect-[4/3] w-36 overflow-hidden rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-100 via-sky-50 to-amber-50">
+                      {!failed ? (
+                        <img
+                          src={visual.src}
+                          alt={visual.alt}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImgs((prev) => ({ ...prev, [step.id]: true }))
+                          }
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center p-3">
+                          <BookOpen className="h-7 w-7 text-sky-600" aria-hidden="true" />
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <h3 className="font-display text-lg font-extrabold text-sky-600 sm:text-xl">
+                    {step.code}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                    {audienceMode === 'student' ? step.studentSummary : step.teacherSummary}
+                    {step.studentSummary}
                   </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate(step.targetView)}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-sky-700 hover:text-sky-900"
-                >
-                  <span>{step.actionLabel}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </section>
       </div>

@@ -29,16 +29,17 @@
   }
 }
 
-/* Rich sky-blue + warm terracotta science grid backdrop */
-.lab-sky-canvas {
+/* Sky-blue + warm terracotta base layer & transparent main overlay */
+.lab-sky-base {
   background-color: #cde8fb;
   background-image:
     radial-gradient(circle at 10% 12%, rgba(14, 165, 233, 0.34) 0%, transparent 44%),
-    radial-gradient(circle at 90% 14%, rgba(249, 115, 22, 0.26) 0%, transparent 42%),
-    radial-gradient(circle at 50% 86%, rgba(2, 132, 199, 0.24) 0%, transparent 50%),
-    linear-gradient(to right, rgba(3, 105, 161, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(3, 105, 161, 0.1) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    radial-gradient(circle at 90% 14%, rgba(249, 115, 22, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 50% 86%, rgba(2, 132, 199, 0.22) 0%, transparent 50%);
+}
+
+.lab-sky-canvas {
+  background-color: transparent;
 }
 
 .science-range {
@@ -139,6 +140,88 @@
   transform-box: fill-box;
   transform-origin: 85% 50%;
   animation: tetes-wave 1.8s ease-in-out infinite;
+}
+
+@keyframes cute-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+
+@keyframes cute-wiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.04);
+  }
+}
+
+@keyframes cute-orbit {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  33% {
+    transform: translate(3px, -5px);
+  }
+  66% {
+    transform: translate(-3px, -2px);
+  }
+}
+
+@keyframes cute-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cute-bob {
+  animation: cute-bob 2.8s ease-in-out infinite;
+}
+
+.animate-cute-wiggle {
+  animation: cute-wiggle 2.4s ease-in-out infinite;
+}
+
+.animate-cute-orbit {
+  animation: cute-orbit 3.6s ease-in-out infinite;
+}
+
+.animate-cute-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cute-spin-slow 14s linear infinite;
+}
+
+@keyframes photo-tilt-wobble {
+  0% {
+    transform: perspective(700px) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: perspective(700px) rotate(-5deg) rotateY(-8deg) scale(1.04);
+  }
+  45% {
+    transform: perspective(700px) rotate(4.5deg) rotateY(8deg) scale(1.04);
+  }
+  70% {
+    transform: perspective(700px) rotate(-2.5deg) rotateX(5deg) scale(1.02);
+  }
+  100% {
+    transform: perspective(700px) rotate(0deg) scale(1);
+  }
+}
+
+.animate-photo-wobble {
+  animation: photo-tilt-wobble 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import { PhysicsBackdrop } from './components/common/PhysicsBackdrop';
 import { TetesMascot } from './components/common/TetesMascot';
 import { TopNav } from './components/common/TopNav';
 import { BadgesModal } from './components/modals/BadgesModal';
+import { DeveloperProfileModal } from './components/modals/DeveloperProfileModal';
 import { ExpeditionMapView } from './components/views/ExpeditionMapView';
 import { InteractiveMaterialsView } from './components/views/InteractiveMaterialsView';
 import { LearningGoalsView } from './components/views/LearningGoalsView';
@@ -34,6 +36,7 @@ export default function App() {
   const [activeView, setActiveView] = useState<AppView>('beranda');
   const [activeStationId, setActiveStationId] = useState<PhaseChangeId>('mencair');
   const [badgesOpen, setBadgesOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [progress, setProgress] = useState<SavedProgress>(() => loadProgress());
 
   useEffect(() => {
@@ -64,11 +67,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#cde8fb] text-slate-900">
+    <div className="lab-sky-base relative min-h-screen text-slate-900">
+      {activeView !== 'lab' && <PhysicsBackdrop />}
+
       <TopNav
         activeView={activeView}
         onNavigate={(view) => setActiveView(view)}
         onOpenBadges={() => setBadgesOpen(true)}
+        onOpenDeveloperProfile={() => setProfileOpen(true)}
       />
 
       {activeView === 'beranda' && (
@@ -108,7 +114,7 @@ export default function App() {
       )}
 
       {/* Floating Tetes Mascot on non-lab pages (Lab uses inline Tetes inside its dedicated panel) */}
-      {activeView !== 'lab' && !badgesOpen && (
+      {activeView !== 'lab' && !badgesOpen && !profileOpen && (
         <TetesMascot activeView={activeView} variant="floating" />
       )}
 
@@ -118,6 +124,11 @@ export default function App() {
         totalPoints={progress.totalPoints}
         onClose={() => setBadgesOpen(false)}
         onSelectStation={handleEnterStation}
+      />
+
+      <DeveloperProfileModal
+        isOpen={profileOpen}
+        onClose={() => setProfileOpen(false)}
       />
     </div>
   );

@@ -6,6 +6,7 @@ import {
   isStationUnlocked,
 } from '../../data/phaseChanges';
 import { PhaseChangeId } from '../../types/science';
+import { soundFX } from '../../utils/soundEffects';
 import { StationIllustration } from '../common/ScienceIcons';
 
 interface BadgesModalProps {
@@ -52,7 +53,10 @@ export const BadgesModal: React.FC<BadgesModalProps> = ({
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => {
+              soundFX.playClick();
+              onClose();
+            }}
             aria-label="Tutup jendela lencana"
             className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
           >
@@ -77,6 +81,7 @@ export const BadgesModal: React.FC<BadgesModalProps> = ({
                 disabled={!stationPlayable}
                 onClick={() => {
                   if (!stationPlayable) return;
+                  soundFX.playClick();
                   onSelectStation(station.id);
                   onClose();
                 }}

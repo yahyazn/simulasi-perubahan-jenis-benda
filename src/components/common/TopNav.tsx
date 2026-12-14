@@ -1,11 +1,13 @@
-import React from 'react';
-import { Award } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Award, MoreVertical, User } from 'lucide-react';
 import { AppView } from '../../types/science';
+import { soundFX } from '../../utils/soundEffects';
 
 interface TopNavProps {
   activeView: AppView;
   onNavigate: (view: AppView) => void;
   onOpenBadges: () => void;
+  onOpenDeveloperProfile: () => void;
 }
 
 const NAV_ITEMS: { id: AppView; label: string }[] = [
@@ -15,14 +17,43 @@ const NAV_ITEMS: { id: AppView; label: string }[] = [
   { id: 'capaian', label: 'Capaian' },
 ];
 
-export const TopNav: React.FC<TopNavProps> = ({ activeView, onNavigate, onOpenBadges }) => {
+export const TopNav: React.FC<TopNavProps> = ({
+  activeView,
+  onNavigate,
+  onOpenBadges,
+  onOpenDeveloperProfile,
+}) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-sky-200/70 bg-white/94">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:gap-8 sm:px-6">
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
-          onClick={() => onNavigate('beranda')}
+          onClick={() => {
+            soundFX.playClick();
+            onNavigate('beranda');
+          }}
           className="font-display text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-sky-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
         >
           ADVEN MATTER
@@ -36,7 +67,10 @@ export const TopNav: React.FC<TopNavProps> = ({ activeView, onNavigate, onOpenBa
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onNavigate(item.id)}
+                onClick={() => {
+                  soundFX.playClick();
+                  onNavigate(item.id);
+                }}
                 className={`relative py-1 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 ${
                   isActive ? 'text-sky-700' : 'text-slate-600 hover:text-slate-900'
                 }`}
@@ -50,16 +84,61 @@ export const TopNav: React.FC<TopNavProps> = ({ activeView, onNavigate, onOpenBa
           })}
         </nav>
 
-        {/* Zone 3: 1 Primary Action */}
-        <div className="flex items-center shrink-0">
+        {/* Zone 3: Three-dots menu (Lencana Sains & Profil Pengembang) */}
+        <div ref={menuRef} className="relative flex items-center shrink-0">
           <button
             type="button"
-            onClick={onOpenBadges}
-            className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-sky-700 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+            onClick={() => {
+              soundFX.playClick();
+              setMenuOpen((prev) => !prev);
+            }}
+            aria-label="Menu lainnya"
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-800 shadow-xs transition-colors hover:bg-sky-100 hover:text-sky-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
           >
-            <Award className="h-4 w-4" aria-hidden="true" />
-            <span>Lencana Sains</span>
+            <MoreVertical className="h-5 w-5" aria-hidden="true" />
           </button>
+
+          {menuOpen && (
+            <div
+              role="menu"
+              aria-label="Menu lencana dan profil pengembang"
+              className="absolute right-0 top-full z-50 mt-2 w-56 origin-top-right rounded-2xl border border-sky-200 bg-white p-1.5 shadow-xl"
+            >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  soundFX.playClick();
+                  setMenuOpen(false);
+                  onOpenBadges();
+                }}
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-slate-800 transition-colors hover:bg-sky-50 hover:text-sky-800"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
+                  <Award className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span>Lencana Sains</span>
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  soundFX.playClick();
+                  setMenuOpen(false);
+                  onOpenDeveloperProfile();
+                }}
+                className="mt-0.5 flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-slate-800 transition-colors hover:bg-sky-50 hover:text-sky-800"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-700">
+                  <User className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span>Profil Pengembang</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -74,7 +153,10 @@ export const TopNav: React.FC<TopNavProps> = ({ activeView, onNavigate, onOpenBa
             <button
               key={item.id}
               type="button"
-              onClick={() => onNavigate(item.id)}
+              onClick={() => {
+                soundFX.playClick();
+                onNavigate(item.id);
+              }}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors ${
                 isActive ? 'bg-sky-600 text-white' : 'text-slate-600 hover:text-slate-900'
               }`}

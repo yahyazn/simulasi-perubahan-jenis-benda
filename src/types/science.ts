@@ -85,7 +85,7 @@ export interface PhaseChangeStation {
   hotspots: SimulationHotspot[];
   badgeTitle: string;
   badgeIcon: 'sun-ice' | 'snowflake' | 'steam' | 'droplet' | 'crystal-air' | 'frost-gem';
-  quests: [StationQuest, StationQuest];
+  quests: StationQuest[];
   getStageObservation: (temp: number) => {
     phaseLabel: string;
     explanation: string;

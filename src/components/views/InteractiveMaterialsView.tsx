@@ -7,6 +7,8 @@ import {
   isStationUnlocked,
 } from '../../data/phaseChanges';
 import { MatterStateId, PhaseChangeId } from '../../types/science';
+import { soundFX } from '../../utils/soundEffects';
+import { CuteCardSticker } from '../common/CuteCardSticker';
 import { StationIllustration } from '../common/ScienceIcons';
 import { PhaseProcessVisualizer } from '../materials/PhaseProcessVisualizer';
 import { ProcessQuickCheck } from '../materials/ProcessQuickCheck';
@@ -23,6 +25,7 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
   const [selectedMatter, setSelectedMatter] = useState<MatterStateId>('padat');
   const [selectedExampleIdx, setSelectedExampleIdx] = useState<number>(0);
   const [selectedChangeId, setSelectedChangeId] = useState<PhaseChangeId>('mencair');
+  const [bannerImgFailed, setBannerImgFailed] = useState(false);
 
   const activeIndex = PHASE_CHANGE_STATIONS.findIndex((s) => s.id === selectedChangeId);
   const nextStation =
@@ -41,29 +44,68 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
   const matterLabPrev = getPreviousStation(matterLabTarget);
 
   const handleSelectMatter = (id: MatterStateId) => {
+    soundFX.playMatterState(id);
     setSelectedMatter(id);
     setSelectedExampleIdx(0);
   };
 
   return (
-    <main className="lab-sky-canvas min-h-[calc(100vh-61px)] overflow-x-hidden px-3 pb-24 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+    <main className="lab-sky-canvas relative z-10 min-h-[calc(100vh-61px)] overflow-x-hidden px-3 pb-24 pt-6 sm:px-6 sm:pt-8 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-8 sm:space-y-12">
-        {/* Heading */}
-        <section className="space-y-2">
-          <p className="text-sm font-bold text-sky-900">Bahan Ajar Visual Interaktif</p>
-          <h1 className="font-display text-2xl font-extrabold text-slate-900 sm:text-4xl">
-            Mengenal Wujud Benda &amp; Cara Berubahnya
-          </h1>
-          <p className="max-w-2xl text-sm text-slate-700 sm:text-base">
-            Sentuh tab wujud benda di bawah ini untuk melihat susunan partikel penyusunnya, lalu coba klik salah satu perubahan wujud!
-          </p>
+        {/* Illustrated Hero Banner */}
+        <section className="relative grid items-center gap-6 rounded-3xl border border-sky-200/90 bg-white/95 p-5 shadow-sm sm:p-7 lg:grid-cols-12">
+          <div className="absolute -right-2 -top-3 z-20">
+            <CuteCardSticker variant="flask" size="md" />
+          </div>
+          <div className="space-y-3 lg:col-span-6">
+            <p className="text-xs font-extrabold tracking-wide text-sky-800">
+              Bahan Ajar Visual Interaktif
+            </p>
+            <h1 className="font-display text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl [text-wrap:balance]">
+              Mengenal Wujud Benda &amp; Cara Berubahnya
+            </h1>
+            <p className="max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base">
+              Sentuh tab wujud benda di bawah ini untuk melihat susunan partikel penyusunnya, lalu amati enam proses perubahan wujud beserta pengaruh panas dan dingin.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold text-slate-500">
+              <span>3 Wujud Zat</span>
+              <span aria-hidden="true">·</span>
+              <span>6 Perubahan Wujud</span>
+              <span aria-hidden="true">·</span>
+              <span>Pertanyaan Singkat</span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="aspect-video w-full overflow-hidden rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-100 via-sky-50 to-amber-50">
+              {!bannerImgFailed ? (
+                <img
+                  src="/src/assets/images/banner_materials_showcase_1797256675369.jpg"
+                  alt="Ilustrasi meja laboratorium sains dengan es mencair, air mendidih menguap, dan gelas berembun"
+                  referrerPolicy="no-referrer"
+                  onError={() => setBannerImgFailed(true)}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
+                  <FlaskConical className="h-10 w-10 text-sky-600" aria-hidden="true" />
+                  <span className="font-display text-sm font-extrabold text-slate-800">
+                    Laboratorium Wujud Zat
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
         </section>
 
         {/* Interactive Stage 1: 3 States of Matter + Live Particle Visualizer */}
         <section className="grid items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Particle Chamber */}
-          <div className="flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-sky-200 bg-white/95 p-4 shadow-sm sm:p-6 lg:col-span-7">
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="relative flex min-w-0 flex-col justify-between rounded-3xl border border-sky-200 bg-white/95 p-4 shadow-sm sm:p-6 lg:col-span-7">
+            <div className="absolute -right-2 -top-2.5 z-20">
+              <CuteCardSticker variant="atom" size="sm" />
+            </div>
+            <div className="flex flex-col gap-2.5 pr-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <div className="grid w-full grid-cols-3 gap-1 rounded-2xl bg-sky-50 p-1 sm:inline-flex sm:w-auto">
                 {MATTER_STATES.map((m) => {
                   const isActive = m.id === selectedMatter;
@@ -221,9 +263,12 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
           </div>
 
           {/* Everyday Object Hotspots */}
-          <div className="flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-sky-200 bg-white/95 p-4 shadow-sm sm:p-6 lg:col-span-5">
+          <div className="relative flex min-w-0 flex-col justify-between rounded-3xl border border-sky-200 bg-white/95 p-4 shadow-sm sm:p-6 lg:col-span-5">
+            <div className="absolute -right-2 -top-2.5 z-20">
+              <CuteCardSticker variant="droplet" size="sm" />
+            </div>
             <div>
-              <p className="text-xs font-bold text-slate-500">Sentuh Benda di Sekitarmu</p>
+              <p className="pr-8 text-xs font-bold text-slate-500">Sentuh Benda di Sekitarmu</p>
               <h3 className="font-display mt-1 text-lg font-extrabold text-slate-900 sm:text-xl">
                 Contoh {activeMatter.name}
               </h3>
@@ -235,7 +280,10 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
                     <button
                       key={obj.name}
                       type="button"
-                      onClick={() => setSelectedExampleIdx(idx)}
+                      onClick={() => {
+                        soundFX.playClick();
+                        setSelectedExampleIdx(idx);
+                      }}
                       className={`min-w-0 rounded-2xl border p-3.5 text-left transition-all sm:p-4 ${
                         isPicked
                           ? 'border-sky-600 bg-sky-50 shadow-sm'
@@ -265,7 +313,10 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
               {matterLabUnlocked ? (
                 <button
                   type="button"
-                  onClick={() => onOpenLabStation(matterLabTarget)}
+                  onClick={() => {
+                    soundFX.playClick();
+                    onOpenLabStation(matterLabTarget);
+                  }}
                   className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-sky-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-sky-700"
                 >
                   <FlaskConical className="h-4 w-4" aria-hidden="true" />
@@ -284,8 +335,11 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
         </section>
 
         {/* Interactive Stage 2: 6 Perubahan Wujud Explorer */}
-        <section className="min-w-0 overflow-hidden rounded-3xl border border-sky-200 bg-white/95 p-4 shadow-sm sm:p-8">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end sm:gap-4">
+        <section className="relative min-w-0 rounded-3xl border border-sky-200 bg-white/95 p-4 shadow-sm sm:p-8">
+          <div className="absolute -right-2 -top-2.5 z-20">
+            <CuteCardSticker variant="cloud" size="md" />
+          </div>
+          <div className="flex flex-col justify-between gap-3 pr-10 sm:flex-row sm:items-end sm:gap-4">
             <div>
               <h2 className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl">
                 6 Proses Perubahan Wujud Benda
@@ -313,7 +367,10 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
                 <button
                   key={s.id}
                   type="button"
-                  onClick={() => setSelectedChangeId(s.id)}
+                  onClick={() => {
+                    soundFX.playPhaseTransition(s.id, s.title);
+                    setSelectedChangeId(s.id);
+                  }}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition-colors sm:px-4 sm:text-sm ${
                     active
                       ? 'border-sky-600 bg-sky-600 text-white'
@@ -358,7 +415,10 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
               {activeChangeUnlocked ? (
                 <button
                   type="button"
-                  onClick={() => onOpenLabStation(activeChange.id)}
+                  onClick={() => {
+                    soundFX.playClick();
+                    onOpenLabStation(activeChange.id);
+                  }}
                   className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-sky-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-sky-700"
                 >
                   <span>Coba 3D</span>

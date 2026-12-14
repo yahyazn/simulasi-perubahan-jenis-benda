@@ -70,7 +70,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
     quests: [
       {
         kind: 'slider-target',
-        prompt: 'Misi 1: Bantu es batu mencair di laboratorium!',
+        prompt: 'Simulasi Lab: Bantu es batu mencair di laboratorium!',
         instruction: 'Geser pengatur suhu sampai melewati 15°C agar es mencair cepat.',
         targetMin: 15,
         targetMax: 45,
@@ -80,7 +80,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
       },
       {
         kind: 'situation-choice',
-        prompt: 'Misi 2: Raka menaruh cokelat batangan di meja yang terkena sinar matahari langsung. Apa yang terjadi pada cokelat itu?',
+        prompt: 'Soal 1: Raka menaruh cokelat batangan di meja yang terkena sinar matahari langsung. Apa yang terjadi pada cokelat itu?',
         options: [
           {
             id: 'a',
@@ -101,6 +101,102 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         correctId: 'b',
         successFeedback: 'Benar, Detektif! Panas matahari membuat cokelat padat berubah menjadi cair.',
         hintFeedback: 'Ingat, sinar matahari membawa energi panas. Apa yang terjadi pada benda padat saat terkena panas?',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 2: Bandingkan es krim yang dibiarkan di ruang terbuka dengan lilin yang dinyalakan. Apa persamaan kedua peristiwa tersebut?',
+        options: [
+          {
+            id: 'a',
+            label: 'Keduanya berubah dari benda padat menjadi cair karena menyerap panas',
+            sceneHint: 'Sama-sama proses mencair',
+          },
+          {
+            id: 'b',
+            label: 'Keduanya berubah dari cair menjadi gas',
+            sceneHint: 'Es krim dan lilin awalnya berwujud padat',
+          },
+          {
+            id: 'c',
+            label: 'Keduanya melepaskan panas ke lingkungan sekitar',
+            sceneHint: 'Mencair membutuhkan panas masuk',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Tepat! Baik es krim maupun lilin sama-sama mencair dari padat menjadi cair karena menerima kalor.',
+        hintFeedback: 'Lihat wujud awal es krim dan lilin sebelum dan sesudah terkena panas.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 3: Bagaimana kondisi mentega padat sebelum dan sesudah dipanaskan di atas wajan?',
+        options: [
+          {
+            id: 'a',
+            label: 'Sebelum dipanaskan cair, sesudah dipanaskan membeku keras',
+            sceneHint: 'Terbalik arahnya',
+          },
+          {
+            id: 'b',
+            label: 'Sebelum dipanaskan padat dan kaku, sesudah menerima kalor menjadi cair dan mengalir',
+            sceneHint: 'Padat → cair karena kalor',
+          },
+          {
+            id: 'c',
+            label: 'Tetap padat meskipun dipanaskan terus-menerus',
+            sceneHint: 'Mentega mudah meleleh saat dipanaskan',
+          },
+        ],
+        correctId: 'b',
+        successFeedback: 'Bagus! Mentega padat berubah menjadi cairan kuning keemasan setelah menerima kalor dari wajan.',
+        hintFeedback: 'Bayangkan mentega saat pertama diletakkan di wajan lalu saat api kompor menyala.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 4: Dini berkata, "Es batu di dalam gelas mengecil dan air di gelas bertambah karena es batu berubah menjadi gas." Berdasarkan pengamatan, apakah pernyataan itu tepat?',
+        options: [
+          {
+            id: 'a',
+            label: 'Tepat, es batu langsung hilang menjadi uap',
+            sceneHint: 'Air di gelas bertambah artinya ada cairan',
+          },
+          {
+            id: 'b',
+            label: 'Kurang tepat, bukti genangan air menunjukkan es mencair menjadi benda cair',
+            sceneHint: 'Air bertambah sebagai bukti mencair',
+          },
+          {
+            id: 'c',
+            label: 'Kurang tepat, karena air berasal dari gelas yang bocor',
+            sceneHint: 'Gelas kaca tidak bocor',
+          },
+        ],
+        correctId: 'b',
+        successFeedback: 'Jeli sekali! Bertambahnya air di dalam gelas membuktikan bahwa es batu mencair menjadi zat cair.',
+        hintFeedback: 'Perhatikan buktinya: air di dalam gelas bertambah, bukan hilang!',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 5: Kesimpulan ilmiah yang tepat mengenai mengapa es batu bisa mencair di suhu ruang (27°C) adalah ...',
+        options: [
+          {
+            id: 'a',
+            label: 'Suhu ruang lebih hangat dari es sehingga es menyerap kalor dan partikelnya bergerak lepas menjadi cair',
+            sceneHint: 'Kalor masuk melepaskan ikatan partikel padat',
+          },
+          {
+            id: 'b',
+            label: 'Es batu melepaskan kalor sehingga partikelnya merapat',
+            sceneHint: 'Partikel merapat terjadi saat membeku',
+          },
+          {
+            id: 'c',
+            label: 'Es batu berubah wujud tanpa pengaruh suhu atau kalor',
+            sceneHint: 'Perubahan wujud selalu dipengaruhi kalor',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Penjelasan ilmiah yang sempurna! Penyerapan kalor membuat partikel es bergerak lebih bebas menjadi air.',
+        hintFeedback: 'Ingat hubungan antara suhu ruang yang lebih hangat, aliran kalor, dan gerakan partikel!',
       },
     ],
   },
@@ -173,7 +269,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
     quests: [
       {
         kind: 'slider-target',
-        prompt: 'Misi 1: Bekukan air di dalam wadah lab!',
+        prompt: 'Simulasi Lab: Bekukan air di dalam wadah lab!',
         instruction: 'Turunkan suhu hingga -5°C atau lebih dingin supaya air berubah padat sempurna.',
         targetMin: -18,
         targetMax: -5,
@@ -183,7 +279,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
       },
       {
         kind: 'situation-choice',
-        prompt: 'Misi 2: Ibu menuangkan adonan agar-agar hangat ke cetakan lalu membiarkannya dingin. Mengapa agar-agar bisa menjadi kenyal dan padat?',
+        prompt: 'Soal 1: Ibu menuangkan adonan agar-agar hangat ke cetakan lalu membiarkannya dingin. Mengapa agar-agar bisa menjadi kenyal dan padat?',
         options: [
           {
             id: 'a',
@@ -204,6 +300,102 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         correctId: 'a',
         successFeedback: 'Tepat! Agar-agar cair melepas panasnya sehingga partikelnya merapat dan memadat.',
         hintFeedback: 'Perhatikan arah suhu: adonan yang tadinya hangat menjadi dingin. Artinya panasnya keluar atau masuk?',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 2: Apa perbedaan utama antara peristiwa membeku dan mencair?',
+        options: [
+          {
+            id: 'a',
+            label: 'Membeku mengubah cair menjadi padat (melepas kalor), sedangkan mencair mengubah padat menjadi cair (menyerap kalor)',
+            sceneHint: 'Arah perubahan dan kalornya berlawanan',
+          },
+          {
+            id: 'b',
+            label: 'Membeku dan mencair sama-sama membutuhkan panas dari kompor',
+            sceneHint: 'Membeku justru didinginkan',
+          },
+          {
+            id: 'c',
+            label: 'Membeku menghasilkan gas, sedangkan mencair menghasilkan es',
+            sceneHint: 'Membeku menghasilkan zat padat',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Cerdas! Membeku dan mencair adalah dua proses yang saling berkebalikan.',
+        hintFeedback: 'Bandingkan wujud awal dan akhir serta apakah panas dilepas atau diserap.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 3: Bima memasukkan sebotol air minum (20°C) ke dalam freezer (-12°C). Perubahan yang terjadi setelah air melepaskan kalor adalah ...',
+        options: [
+          {
+            id: 'a',
+            label: 'Air tetap cair namun warnanya berubah merah',
+            sceneHint: 'Air murni membeku menjadi es bening/putih',
+          },
+          {
+            id: 'b',
+            label: 'Air berubah wujud menjadi es padat yang keras dan bentuknya tetap',
+            sceneHint: 'Cair melepaskan kalor menjadi padat',
+          },
+          {
+            id: 'c',
+            label: 'Air menguap habis meninggalkan botol kosong',
+            sceneHint: 'Freezer sangat dingin',
+          },
+        ],
+        correctId: 'b',
+        successFeedback: 'Benar! Setelah melepaskan kalor di freezer, air cair berubah menjadi balok es padat.',
+        hintFeedback: 'Air berada di suhu -12°C (jauh di bawah 0°C). Wujud apa yang terbentuk?',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 4: Setelah lilin padam, cairan lilin di pinggir sumbu segera mengeras kembali. Pernyataan manakah yang sesuai dengan bukti pengamatan tersebut?',
+        options: [
+          {
+            id: 'a',
+            label: 'Cairan lilin membeku karena suhu di sekitarnya lebih dingin setelah api padam',
+            sceneHint: 'Lilin cair melepaskan panas lalu mengeras',
+          },
+          {
+            id: 'b',
+            label: 'Lilin menyerap panas lampu kamar agar mengeras',
+            sceneHint: 'Menyerap panas justru melelehkan lilin',
+          },
+          {
+            id: 'c',
+            label: 'Cairan lilin menyublim menjadi padat',
+            sceneHint: 'Cair ke padat disebut membeku',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Tepat sekali! Ketika api padam, lilin cair melepas panasnya dan membeku kembali menjadi padat.',
+        hintFeedback: 'Ingat perubahan cair menjadi padat disebut apa dan kapan terjadi.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 5: Bagaimana bukti ilmiah menjelaskan bahwa partikel air berubah saat proses membeku?',
+        options: [
+          {
+            id: 'a',
+            label: 'Karena kalor dilepaskan, gerak partikel melambat lalu terkunci rapat dan teratur membentuk es padat',
+            sceneHint: 'Partikel padat tersusun rapat dan bergetar di tempat',
+          },
+          {
+            id: 'b',
+            label: 'Partikel air menghilang sehingga hanya tersisa udara',
+            sceneHint: 'Partikel tidak menghilang, hanya tersusun rapat',
+          },
+          {
+            id: 'c',
+            label: 'Partikel air melompat bebas ke segala arah seperti gas',
+            sceneHint: 'Itu ciri-ciri partikel gas',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Penjelasan yang sangat akurat! Pelepasan kalor memperlambat gerak partikel hingga terkunci rapat menjadi padat.',
+        hintFeedback: 'Ingat susunan partikel benda padat dibandingkan benda cair.',
       },
     ],
   },
@@ -276,7 +468,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
     quests: [
       {
         kind: 'slider-target',
-        prompt: 'Misi 1: Buat air mendidih dan menghasilkan banyak uap!',
+        prompt: 'Simulasi Lab: Buat air mendidih dan menghasilkan banyak uap!',
         instruction: 'Naikkan suhu pemanas sampai 95°C – 110°C agar gelembung dan uap muncul deras.',
         targetMin: 95,
         targetMax: 110,
@@ -286,7 +478,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
       },
       {
         kind: 'situation-choice',
-        prompt: 'Misi 2: Setelah hujan reda, genangan air di halaman sekolah lama-lama habis saat matahari bersinar terik. Ke mana perginya air itu?',
+        prompt: 'Soal 1: Setelah hujan reda, genangan air di halaman sekolah lama-lama habis saat matahari bersinar terik. Ke mana perginya air itu?',
         options: [
           {
             id: 'a',
@@ -307,6 +499,102 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         correctId: 'b',
         successFeedback: 'Betul! Panas matahari membuat air genangan menguap tak terlihat ke udara.',
         hintFeedback: 'Air terkena panas terik matahari. Perubahan cair menjadi gas disebut apa?',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 2: Bandingkan menjemur pakaian basah dengan merebus air di panci hingga berkurang. Apa persamaan keduanya?',
+        options: [
+          {
+            id: 'a',
+            label: 'Keduanya merupakan proses menguap dari cair menjadi gas karena menyerap kalor',
+            sceneHint: 'Sama-sama penguapan akibat menerima panas',
+          },
+          {
+            id: 'b',
+            label: 'Keduanya hanya terjadi pada suhu 0°C',
+            sceneHint: 'Penguapan terjadi karena panas masuk',
+          },
+          {
+            id: 'c',
+            label: 'Menjemur baju adalah membeku sedangkan merebus adalah menyublim',
+            sceneHint: 'Keduanya sama-sama melibatkan air cair menjadi uap gas',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Tepat! Keduanya sama-sama mengubah air cair menjadi uap air setelah menyerap kalor.',
+        hintFeedback: 'Lihat persamaan wujud awal (air) dan wujud akhirnya (uap gas).',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 3: Apa yang terjadi pada volume air di dalam panci terbuka sebelum dan sesudah dipanaskan lama hingga mendidih?',
+        options: [
+          {
+            id: 'a',
+            label: 'Volume air bertambah banyak karena udara masuk ke panci',
+            sceneHint: 'Air yang menguap keluar ke udara',
+          },
+          {
+            id: 'b',
+            label: 'Volume air berkurang karena sebagian air menyerap kalor dan berubah menjadi uap gas',
+            sceneHint: 'Sebagian air keluar sebagai uap',
+          },
+          {
+            id: 'c',
+            label: 'Volume air sama persis dan tidak ada uap yang keluar',
+            sceneHint: 'Air mendidih selalu menghasilkan uap',
+          },
+        ],
+        correctId: 'b',
+        successFeedback: 'Benar! Air berkurang karena menerima kalor terus-menerus dan berubah menjadi uap gas.',
+        hintFeedback: 'Ingat ke mana air yang menjadi kepulan uap di atas panci pergi.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 4: Saat meneteskan parfum di punggung tangan, kulit terasa sejuk dan parfum cepat menghilang. Bukti pengamatan tersebut menunjukkan bahwa ...',
+        options: [
+          {
+            id: 'a',
+            label: 'Cairan parfum menyerap panas dari kulit kita untuk menguap menjadi gas harum',
+            sceneHint: 'Menguap menyerap kalor dari tangan sehingga terasa sejuk',
+          },
+          {
+            id: 'b',
+            label: 'Cairan parfum membeku di atas kulit tangan',
+            sceneHint: 'Kulit tangan hangat dan parfum menghilang menjadi gas',
+          },
+          {
+            id: 'c',
+            label: 'Parfum menghilang karena melepaskan panas ke kulit',
+            sceneHint: 'Jika melepaskan panas, kulit terasa hangat',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Analisismu hebat! Parfum menyerap panas kulit untuk menguap sehingga tangan terasa sejuk.',
+        hintFeedback: 'Mengapa kulit terasa dingin saat parfum menguap? Karena panas kulit diserap parfum!',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 5: Mengapa air laut bisa berubah menjadi uap air pembentuk awan di langit? Penjelasan ilmiahnya adalah ...',
+        options: [
+          {
+            id: 'a',
+            label: 'Panas matahari menyinari permukaan laut sehingga molekul air menyerap kalor dan terlepas ke udara sebagai gas',
+            sceneHint: 'Penguapan air laut terjadi karena energi panas matahari',
+          },
+          {
+            id: 'b',
+            label: 'Air laut membeku di dasar laut lalu terbang ke langit',
+            sceneHint: 'Air naik ke langit dalam bentuk uap gas',
+          },
+          {
+            id: 'c',
+            label: 'Angin mendorong air laut membeku menjadi batu es',
+            sceneHint: 'Pembentukan awan diawali penguapan',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Luar biasa! Kamu berhasil membuktikan proses siklus penguapan secara ilmiah.',
+        hintFeedback: 'Pikirkan sumber panas alami yang memanaskan air laut setiap hari.',
       },
     ],
   },
@@ -379,7 +667,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
     quests: [
       {
         kind: 'slider-target',
-        prompt: 'Misi 1: Munculkan butiran embun di dinding luar teko kaca!',
+        prompt: 'Simulasi Lab: Munculkan butiran embun di dinding luar teko kaca!',
         instruction: 'Dinginkan suhu isi teko hingga 8°C atau lebih rendah.',
         targetMin: 0,
         targetMax: 8,
@@ -389,7 +677,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
       },
       {
         kind: 'situation-choice',
-        prompt: 'Misi 2: Di pagi hari yang sejuk, kaca jendela mobil bagian dalam kadang berair/berkabut. Dari mana asal air itu?',
+        prompt: 'Soal 1: Di pagi hari yang sejuk, kaca jendela mobil bagian dalam kadang berair/berkabut. Dari mana asal air itu?',
         options: [
           {
             id: 'a',
@@ -410,6 +698,102 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         correctId: 'b',
         successFeedback: 'Cerdas! Uap air dari napas dan udara hangat mengembun saat menyentuh kaca yang dingin.',
         hintFeedback: 'Udara di dalam mobil mengandung uap air. Apa yang terjadi saat uap menyentuh kaca dingin?',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 2: Bandingkan peristiwa mengembun dengan menguap. Apa perbedaan utama kedua proses tersebut?',
+        options: [
+          {
+            id: 'a',
+            label: 'Mengembun mengubah gas menjadi cair (melepas panas), sedangkan menguap mengubah cair menjadi gas (menyerap panas)',
+            sceneHint: 'Keduanya berlawanan wujud dan arah kalornya',
+          },
+          {
+            id: 'b',
+            label: 'Mengembun dan menguap sama-sama mengubah benda padat menjadi cair',
+            sceneHint: 'Mengembun melibatkan gas dan cair',
+          },
+          {
+            id: 'c',
+            label: 'Mengembun membutuhkan api kompor, sedangkan menguap membutuhkan es batu',
+            sceneHint: 'Justru kebalikannya',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Tepat sekali! Mengembun dan menguap saling berkebalikan antara wujud gas dan cair.',
+        hintFeedback: 'Perhatikan wujud awal dan akhir masing-masing proses.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 3: Bagaimana kondisi dinding luar gelas sebelum dan sesudah diisi es batu dingin?',
+        options: [
+          {
+            id: 'a',
+            label: 'Sebelum diisi es kering, sesudah diisi es menjadi basah oleh titik-titik air embun',
+            sceneHint: 'Uap air udara melepaskan kalor di kaca dingin',
+          },
+          {
+            id: 'b',
+            label: 'Dinding gelas selalu berair walaupun diisi air panas maupun dingin',
+            sceneHint: 'Embun terbentuk di permukaan dingin',
+          },
+          {
+            id: 'c',
+            label: 'Es batu keluar menembus dinding gelas kaca',
+            sceneHint: 'Kaca tidak tembus air',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Benar! Setelah diisi es, permukaan luar gelas mendingin dan membuat uap air di udara mengembun.',
+        hintFeedback: 'Coba bayangkan bagian luar gelas kaca sebelum dan sesudah ada es batu di dalamnya.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 4: Saat tutup panci berisi sup panas dibuka, tampak banyak tetesan air di bagian bawah tutup panci. Pernyataan pengamatan yang tepat adalah ...',
+        options: [
+          {
+            id: 'a',
+            label: 'Uap sup panas naik mengenai tutup panci yang lebih dingin lalu mengembun menjadi titik air',
+            sceneHint: 'Gas uap air berubah menjadi titik air saat menyentuh tutup panci',
+          },
+          {
+            id: 'b',
+            label: 'Tutup panci logam mencair menjadi air',
+            sceneHint: 'Logam tidak mencair pada suhu masakan',
+          },
+          {
+            id: 'c',
+            label: 'Air masuk dari luar panci yang tertutup rapat',
+            sceneHint: 'Air berasal dari uap di dalam panci',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Tepat! Uap panas melepaskan kalor saat menempel di tutup panci yang lebih sejuk dan membentuk embun.',
+        hintFeedback: 'Lihat bagian bawah tutup panci yang bersentuhan dengan uap air panas.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 5: Mengapa di pagi hari sering muncul titik-titik air di permukaan daun meskipun malamnya tidak turun hujan?',
+        options: [
+          {
+            id: 'a',
+            label: 'Udara malam yang dingin membuat uap air di atmosfer melepaskan kalor dan mengembun di daun',
+            sceneHint: 'Uap air di udara berubah jadi embun cair di permukaan daun yang sejuk',
+          },
+          {
+            id: 'b',
+            label: 'Daun pohon membekukan air hujan dari siang kemarin',
+            sceneHint: 'Embun berbentuk cair, bukan es beku',
+          },
+          {
+            id: 'c',
+            label: 'Tanah menguapkan batu menjadi air di daun',
+            sceneHint: 'Batu tidak menguap menjadi embun',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Penjelasan ilmiah yang hebat! Embun pagi terbentuk dari uap air di udara yang mengembun.',
+        hintFeedback: 'Ingat suhu udara pada dini hari yang sejuk bertemu uap air di udara.',
       },
     ],
   },
@@ -482,7 +866,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
     quests: [
       {
         kind: 'slider-target',
-        prompt: 'Misi 1: Buat kapur barus menyublim dengan cepat tanpa mencair!',
+        prompt: 'Simulasi Lab: Buat kapur barus menyublim dengan cepat tanpa mencair!',
         instruction: 'Atur kehangatan ruangan ke 42°C atau lebih agar uap harum memenuhi sungkup kaca.',
         targetMin: 42,
         targetMax: 60,
@@ -492,7 +876,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
       },
       {
         kind: 'situation-choice',
-        prompt: 'Misi 2: Mengapa setelah sebulan di lemari pakaian, kapur barus menghilang namun baju tidak basah?',
+        prompt: 'Soal 1: Mengapa setelah sebulan di lemari pakaian, kapur barus menghilang namun baju tidak basah?',
         options: [
           {
             id: 'a',
@@ -513,6 +897,102 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         correctId: 'a',
         successFeedback: 'Betul, Detektif! Menyublim membuat benda padat langsung menjadi gas tanpa fase cair.',
         hintFeedback: 'Pikirkan mengapa lemari menjadi harum dan tetap kering tanpa ada cairan.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 2: Apa perbedaan proses menyublim (seperti kapur barus) dengan proses mencair (seperti es batu)?',
+        options: [
+          {
+            id: 'a',
+            label: 'Menyublim mengubah padat langsung menjadi gas, sedangkan mencair mengubah padat menjadi cair',
+            sceneHint: 'Menyublim melewati wujud cair langsung menjadi gas',
+          },
+          {
+            id: 'b',
+            label: 'Menyublim mengubah cair menjadi padat, sedangkan mencair mengubah gas menjadi cair',
+            sceneHint: 'Keduanya sama-sama dimulai dari benda padat',
+          },
+          {
+            id: 'c',
+            label: 'Menyublim tidak memerlukan panas, sedangkan mencair selalu membutuhkan freezer',
+            sceneHint: 'Baik menyublim maupun mencair sama-sama menyerap kalor',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Benar! Keduanya sama-sama menyerap panas, bedanya menyublim langsung menghasilkan gas.',
+        hintFeedback: 'Bandingkan hasil akhir kapur barus (gas) dengan hasil akhir es batu (air cair).',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 3: Bagaimana perubahan ukuran pewangi ruangan padat yang diletakkan di depan kipas angin hangat sebelum dan sesudah menerima kalor?',
+        options: [
+          {
+            id: 'a',
+            label: 'Semula padat dan besar, setelah menerima kalor menyusut mengecil karena partikelnya berubah menjadi gas harum',
+            sceneHint: 'Padat menyublim langsung menjadi gas',
+          },
+          {
+            id: 'b',
+            label: 'Semula cair lalu membeku membesar dua kali lipat',
+            sceneHint: 'Pewangi padat justru mengecil habis',
+          },
+          {
+            id: 'c',
+            label: 'Berubah menjadi bongkahan es berair',
+            sceneHint: 'Pewangi menyublim tidak membasahi meja',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Tepat! Pewangi padat menyusut karena partikelnya terlepas ke udara menjadi gas beraroma wangi.',
+        hintFeedback: 'Amati ukuran pewangi padat dari minggu ke minggu saat terus mengeluarkan bau wangi.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 4: Di panggung pertunjukan, es kering (dry ice) mengeluarkan kabut putih tebal tanpa meninggalkan genangan air di lantai. Bukti ini menandakan ...',
+        options: [
+          {
+            id: 'a',
+            label: 'Es kering mengalami penyubliman dari padat langsung menjadi gas',
+            sceneHint: 'Tidak ada cairan tersisa di lantai',
+          },
+          {
+            id: 'b',
+            label: 'Es kering mencair lalu menguap dengan mesin pompa',
+            sceneHint: 'Dry ice tidak membentuk genangan air cair',
+          },
+          {
+            id: 'c',
+            label: 'Es kering membeku menjadi salju cair',
+            sceneHint: 'Tidak ada istilah salju cair dari gas',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Cerdas! Ketiadaan genangan air di lantai adalah bukti nyata terjadinya peristiwa menyublim.',
+        hintFeedback: 'Perhatikan fakta tidak adanya genangan air cair di sekitar dry ice.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 5: Mengapa ruangan menjadi harum saat kapur barus menyublim? Kesimpulan ilmiah yang tepat adalah ...',
+        options: [
+          {
+            id: 'a',
+            label: 'Partikel kapur barus padat menyerap kalor sehingga terlepas langsung menjadi gas dan menyebar ke seluruh ruangan',
+            sceneHint: 'Partikel gas bergerak bebas memenuhi seluruh ruang',
+          },
+          {
+            id: 'b',
+            label: 'Partikel kapur barus meleleh di lantai lalu naik ke hidung',
+            sceneHint: 'Kapur barus tidak meleleh menjadi cair',
+          },
+          {
+            id: 'c',
+            label: 'Kapur barus melepaskan kalor hingga membeku menjadi aroma',
+            sceneHint: 'Menyublim memerlukan penyerapan kalor',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Kesimpulan yang sempurna! Gas menyebar ke seluruh ruang sehingga aromanya bisa kita cium.',
+        hintFeedback: 'Ingat sifat partikel gas yang selalu bergerak bebas mengisi seluruh ruangan.',
       },
     ],
   },
@@ -585,7 +1065,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
     quests: [
       {
         kind: 'slider-target',
-        prompt: 'Misi 1: Tumbuhkan bunga kristal dari uap di pelat dingin!',
+        prompt: 'Simulasi Lab: Tumbuhkan bunga kristal dari uap di pelat dingin!',
         instruction: 'Turunkan suhu pelat pendingin ke -8°C atau lebih dingin.',
         targetMin: -20,
         targetMax: -8,
@@ -595,7 +1075,7 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
       },
       {
         kind: 'situation-choice',
-        prompt: 'Misi 2: Di dalam freezer kulkas yang jarang dibersihkan, muncul lapisan bunga es putih seperti salju halus. Proses apakah itu?',
+        prompt: 'Soal 1: Di dalam freezer kulkas yang jarang dibersihkan, muncul lapisan bunga es putih seperti salju halus. Proses apakah itu?',
         options: [
           {
             id: 'a',
@@ -616,6 +1096,102 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         correctId: 'c',
         successFeedback: 'Sempurna! Uap air di udara dingin freezer langsung mengkristal menjadi bunga es.',
         hintFeedback: 'Uap air berbentuk gas bertemu suhu sangat dingin lalu menjadi kristal padat. Apa namanya?',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 2: Bandingkan peristiwa mengkristal dengan menyublim. Apa perbedaan keduanya?',
+        options: [
+          {
+            id: 'a',
+            label: 'Mengkristal mengubah gas langsung menjadi padat (melepas kalor), sedangkan menyublim mengubah padat langsung menjadi gas (menyerap kalor)',
+            sceneHint: 'Keduanya saling berlawanan antara gas dan padat',
+          },
+          {
+            id: 'b',
+            label: 'Mengkristal dan menyublim sama-sama menghasilkan cairan bening',
+            sceneHint: 'Keduanya melewati fase cair tanpa menghasilkan cairan',
+          },
+          {
+            id: 'c',
+            label: 'Mengkristal terjadi di tempat panas, sedangkan menyublim hanya di salju',
+            sceneHint: 'Mengkristal justru membutuhkan pendinginan ekstrem',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Hebat! Mengkristal dan menyublim adalah pasangan perubahan wujud yang saling berkebalikan.',
+        hintFeedback: 'Ingat wujud awal dan akhir masing-masing serta suhu terjadinya.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 3: Bagaimana kondisi uap air di awan sebelum dan sesudah melepaskan kalor secara cepat di langit yang sangat dingin (-15°C)?',
+        options: [
+          {
+            id: 'a',
+            label: 'Semula berupa gas uap air, setelah melepaskan kalor langsung berubah menjadi kristal salju padat',
+            sceneHint: 'Gas → padat secara langsung',
+          },
+          {
+            id: 'b',
+            label: 'Semula es batu padat lalu mencair menjadi kabut panas',
+            sceneHint: 'Di langit dingin uap air melepas panas',
+          },
+          {
+            id: 'c',
+            label: 'Tetap menjadi gas selamanya tanpa berubah bentuk',
+            sceneHint: 'Pada suhu -15°C uap air langsung membeku jadi kristal salju',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Tepat! Pelepasan kalor yang cepat mengubah uap air di awan menjadi kepingan salju bersudut enam.',
+        hintFeedback: 'Ingat perubahan gas menjadi padat akibat suhu yang sangat dingin.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 4: Petani garam tradisional menjemur air laut hingga terbentuk kristal garam, sedangkan di dinding freezer muncul bunga es dari uap udara. Manakah yang merupakan contoh mengkristal dari gas ke padat?',
+        options: [
+          {
+            id: 'a',
+            label: 'Terbentuknya bunga es dari uap air di dinding freezer yang sangat dingin',
+            sceneHint: 'Bunga es berasal dari gas uap air yang langsung memadat',
+          },
+          {
+            id: 'b',
+            label: 'Mengalirnya air sungai ke laut',
+            sceneHint: 'Bukan perubahan wujud gas ke padat',
+          },
+          {
+            id: 'c',
+            label: 'Melelehnya es krim di terik matahari',
+            sceneHint: 'Itu peristiwa mencair',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Tepat sekali! Bunga es terbentuk langsung dari gas uap air di udara freezer yang melepaskan kalor.',
+        hintFeedback: 'Cari proses yang berawal dari gas uap air dan berakhir menjadi kristal padat.',
+      },
+      {
+        kind: 'situation-choice',
+        prompt: 'Soal 5: Kesimpulan ilmiah terbaik untuk menjelaskan proses terbentuknya salju atau embun beku (frost) di alam adalah ...',
+        options: [
+          {
+            id: 'a',
+            label: 'Uap air di udara melepaskan kalor dalam jumlah besar ke lingkungan super dingin sehingga partikelnya langsung tersusun rapat menjadi kristal padat',
+            sceneHint: 'Mengkristal terjadi tanpa melewati fase cair terlebih dahulu',
+          },
+          {
+            id: 'b',
+            label: 'Salju adalah kapur barus yang jatuh dari gunung berapi',
+            sceneHint: 'Salju terbentuk dari uap air di atmosfer',
+          },
+          {
+            id: 'c',
+            label: 'Uap air menyerap panas matahari agar mengeras menjadi kristal',
+            sceneHint: 'Kristal terbentuk saat panas dilepaskan ke udara dingin',
+          },
+        ],
+        correctId: 'a',
+        successFeedback: 'Luar biasa! Kamu sudah menguasai konsep mengkristal secara ilmiah dari bukti hingga kesimpulan.',
+        hintFeedback: 'Hubungkan suhu super dingin, pelepasan kalor, dan susunan partikel kristal padat.',
       },
     ],
   },

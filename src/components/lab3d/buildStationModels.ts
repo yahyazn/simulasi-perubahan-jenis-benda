@@ -13,15 +13,16 @@ export interface StationSceneController {
 function createGlassMaterial(isSoftwareGl: boolean, tintHex = 0xeaf6ff): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
     color: tintHex,
-    roughness: 0.08,
-    metalness: 0.02,
-    transmission: isSoftwareGl ? 0 : 0.88,
+    roughness: 0.06,
+    metalness: 0.05,
+    transmission: 0,
     transparent: true,
-    opacity: isSoftwareGl ? 0.34 : 0.95,
-    ior: 1.48,
-    thickness: 0.35,
+    opacity: isSoftwareGl ? 0.34 : 0.3,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.06,
+    clearcoatRoughness: 0.05,
+    reflectivity: 0.92,
+    envMapIntensity: 1.35,
+    side: THREE.DoubleSide,
     depthWrite: false,
   });
 }
@@ -115,13 +116,13 @@ function buildMencairModel(isSoftwareGl: boolean): StationSceneController {
     clearcoat: 1.0,
   });
 
-  // Glass dish seated on heater top (y = 0.27)
+  // Deep glass beaker/bowl seated on heater top (y = 0.27)
   const dishPoints = [
     new THREE.Vector2(0.0, 0.0),
     new THREE.Vector2(0.68, 0.0),
-    new THREE.Vector2(0.84, 0.42),
-    new THREE.Vector2(0.88, 0.44),
-    new THREE.Vector2(0.84, 0.46),
+    new THREE.Vector2(0.84, 0.72),
+    new THREE.Vector2(0.88, 0.75),
+    new THREE.Vector2(0.84, 0.78),
     new THREE.Vector2(0.66, 0.05),
     new THREE.Vector2(0.0, 0.05),
   ];
@@ -130,6 +131,15 @@ function buildMencairModel(isSoftwareGl: boolean): StationSceneController {
   dish.position.y = 0.27;
   dish.renderOrder = 3;
   root.add(dish);
+
+  const dishRim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.85, 0.022, 10, 40),
+    new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.75 }),
+  );
+  dishRim.rotation.x = Math.PI / 2;
+  dishRim.position.y = 1.03;
+  dishRim.renderOrder = 4;
+  root.add(dishRim);
 
   // Melted water pool inside dish
   const waterGeo = new THREE.CylinderGeometry(0.72, 0.64, 0.34, 32);
@@ -216,6 +226,15 @@ function buildMembekuModel(isSoftwareGl: boolean, graduatedTex: THREE.CanvasText
   beaker.position.y = 0.86;
   beaker.renderOrder = 3;
   root.add(beaker);
+
+  const beakerRim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.64, 0.02, 10, 36),
+    new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.78 }),
+  );
+  beakerRim.rotation.x = Math.PI / 2;
+  beakerRim.position.y = 1.485;
+  beakerRim.renderOrder = 4;
+  root.add(beakerRim);
 
   const beakerMarkings = new THREE.Mesh(
     new THREE.CylinderGeometry(0.645, 0.605, 1.15, 32, 1, true),
@@ -304,6 +323,15 @@ function buildMenguapModel(
   beaker.position.y = 0.89;
   beaker.renderOrder = 3;
   root.add(beaker);
+
+  const beakerRim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.62, 0.02, 10, 36),
+    new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.78 }),
+  );
+  beakerRim.rotation.x = Math.PI / 2;
+  beakerRim.position.y = 1.51;
+  beakerRim.renderOrder = 4;
+  root.add(beakerRim);
 
   const markings = new THREE.Mesh(
     new THREE.CylinderGeometry(0.625, 0.605, 1.15, 32, 1, true),
@@ -448,6 +476,15 @@ function buildMengembunModel(isSoftwareGl: boolean): StationSceneController {
   pitcher.position.y = 0.84;
   pitcher.renderOrder = 3;
   root.add(pitcher);
+
+  const pitcherRim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.58, 0.02, 10, 36),
+    new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.78 }),
+  );
+  pitcherRim.rotation.x = Math.PI / 2;
+  pitcherRim.position.y = 1.58;
+  pitcherRim.renderOrder = 4;
+  root.add(pitcherRim);
 
   // Handle on pitcher
   const handle = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.045, 12, 24, Math.PI), glassMat);

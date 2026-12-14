@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   RotateCcw,
   Volume2,
@@ -18,12 +18,14 @@ import {
   getPreviousStation,
   isStationUnlocked,
 } from '../../data/phaseChanges';
-import { PhaseChangeId } from '../../types/science';
-import { soundFX } from '../../utils/soundEffects';
+import { MatterStateId, PhaseChangeId } from '../../types/science';
+import { PhaseStageKind, soundFX } from '../../utils/soundEffects';
+import { CuteCardSticker } from '../common/CuteCardSticker';
 import { TetesMascot } from '../common/TetesMascot';
 import { LabCanvas3D } from '../lab3d/LabCanvas3D';
 import { LabFallback2D } from '../lab3d/LabFallback2D';
 import { MiniQuestOverlay } from '../lab3d/MiniQuestOverlay';
+import { probeWebgl2Support } from '../lab3d/webglSupport';
 
 interface SimulationLabViewProps {
   stationId: PhaseChangeId;
@@ -46,8 +48,9 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
 }) => {
   const station = STATION_MAP[stationId];
   const [temperature, setTemperature] = useState<number>(station.defaultTemp);
-  const [use2DFallback, setUse2DFallback] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [webglSupported] = useState<boolean>(() => probeWebgl2Support().supported);
+  const [use2DFallback, setUse2DFallback] = useState<boolean>(() => !webglSupported);
+  const [soundEnabled, setSoundEnabled] = useState(() => soundFX.enabled);
   const [resetSignal, setResetSignal] = useState(0);
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null);
   const [questOpen, setQuestOpen] = useState(false);
@@ -62,9 +65,75 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
       ? PHASE_CHANGE_STATIONS[currentStationIndex + 1]
       : null;
 
+  const normTemp = Math.max(
+    0,
+    Math.min(1, (temperature - station.minTemp) / (station.maxTemp - station.minTemp)),
+  );
+  const transitionRatio = station.heatFlow === 'menyerap' ? normTemp : 1 - normTemp;
+
+  const getMatterStage = (
+    id: PhaseChangeId,
+    temp: number,
+  ): { stage: PhaseStageKind; matter: MatterStateId } => {
+    switch (id) {
+      case 'mencair':
+        if (temp <= 0) return { stage: 0, matter: 'padat' };
+        if (temp < 22) return { stage: 1, matter: 'cair' };
+        return { stage: 2, matter: 'cair' };
+      case 'membeku':
+        if (temp > 2) return { stage: 0, matter: 'cair' };
+        if (temp > -5) return { stage: 1, matter: 'padat' };
+        return { stage: 2, matter: 'padat' };
+      case 'menguap':
+        if (temp < 55) return { stage: 0, matter: 'cair' };
+        if (temp < 95) return { stage: 1, matter: 'gas' };
+        return { stage: 2, matter: 'gas' };
+      case 'mengembun':
+        if (temp > 15) return { stage: 0, matter: 'gas' };
+        if (temp > 6) return { stage: 1, matter: 'cair' };
+        return { stage: 2, matter: 'cair' };
+      case 'menyublim':
+        if (temp < 28) return { stage: 0, matter: 'padat' };
+        if (temp < 45) return { stage: 1, matter: 'gas' };
+        return { stage: 2, matter: 'gas' };
+      case 'mengkristal':
+        if (temp > 2) return { stage: 0, matter: 'gas' };
+        if (temp > -8) return { stage: 1, matter: 'padat' };
+        return { stage: 2, matter: 'padat' };
+    }
+  };
+
+  const { stage: matterStage } = getMatterStage(station.id, temperature);
+
+  const prevPhaseRef = useRef<{ stationId: PhaseChangeId; phaseLabel: string }>({
+    stationId: station.id,
+    phaseLabel: observation.phaseLabel,
+  });
+
+  useEffect(() => {
+    soundFX.updateLabAmbience(station.id, transitionRatio, soundEnabled && !questOpen, matterStage);
+  }, [station.id, transitionRatio, soundEnabled, questOpen, matterStage]);
+
+  useEffect(() => {
+    return () => {
+      soundFX.stopLabAmbience();
+    };
+  }, []);
+
+  useEffect(() => {
+    const prev = prevPhaseRef.current;
+    if (prev.stationId === station.id && prev.phaseLabel !== observation.phaseLabel) {
+      soundFX.playPhaseTransition(station.id, observation.phaseLabel, matterStage);
+    }
+    prevPhaseRef.current = {
+      stationId: station.id,
+      phaseLabel: observation.phaseLabel,
+    };
+  }, [station.id, observation.phaseLabel, matterStage]);
+
   const handleStationSwitch = (nextId: PhaseChangeId) => {
     if (!isStationUnlocked(nextId, completedStations)) {
-      soundFX.playHint();
+      soundFX.playLocked();
       const prev = getPreviousStation(nextId);
       const target = STATION_MAP[nextId];
       const targetOrder = PHASE_CHANGE_STATIONS.findIndex((s) => s.id === nextId) + 1;
@@ -73,7 +142,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
       );
       return;
     }
-    soundFX.playTap();
+    soundFX.playClick();
     setLockedNotice(null);
     onChangeStation(nextId);
     setTemperature(STATION_MAP[nextId].defaultTemp);
@@ -84,8 +153,8 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
   const handleToggleSound = () => {
     const next = !soundEnabled;
     setSoundEnabled(next);
-    soundFX.enabled = next;
-    if (next) soundFX.playTap();
+    soundFX.setEnabled(next);
+    if (next) soundFX.playClick();
   };
 
   const sliderPercent = Math.round(
@@ -125,9 +194,14 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
           <LabFallback2D
             station={station}
             temperature={temperature}
+            resetSignal={resetSignal}
             activeHotspotId={activeHotspotId}
             onSelectHotspot={(id) => {
-              soundFX.playTap();
+              if (id) {
+                soundFX.playHotspotSound(id);
+              } else {
+                soundFX.playClick();
+              }
               setActiveHotspotId(id || null);
             }}
           />
@@ -138,7 +212,11 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
             resetSignal={resetSignal}
             activeHotspotId={activeHotspotId}
             onSelectHotspot={(id) => {
-              soundFX.playTap();
+              if (id) {
+                soundFX.playHotspotSound(id);
+              } else {
+                soundFX.playClick();
+              }
               setActiveHotspotId(id || null);
             }}
             onWebglFallback={() => setUse2DFallback(true)}
@@ -168,7 +246,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
           <button
             type="button"
             onClick={() => {
-              soundFX.playTap();
+              soundFX.playClick();
               setResetSignal((n) => n + 1);
             }}
             title="Atur ulang sudut kamera"
@@ -178,29 +256,40 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
             <span className="hidden sm:inline">Reset</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              soundFX.playTap();
-              setUse2DFallback((v) => !v);
-            }}
-            title="Ganti tampilan 3D atau 2D"
-            className="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-300 bg-white/95 px-2.5 text-xs font-extrabold text-slate-800 shadow-md hover:bg-sky-50 sm:h-10 sm:gap-1.5 sm:px-3"
-          >
-            {use2DFallback ? (
-              <>
-                <Box className="h-4 w-4 text-sky-700" aria-hidden="true" />
-                <span className="sm:hidden">3D</span>
-                <span className="hidden sm:inline">Mode 3D</span>
-              </>
-            ) : (
-              <>
-                <Layers className="h-4 w-4 text-sky-700" aria-hidden="true" />
-                <span className="sm:hidden">2D</span>
-                <span className="hidden sm:inline">Mode 2D</span>
-              </>
-            )}
-          </button>
+          {webglSupported ? (
+            <button
+              type="button"
+              onClick={() => {
+                soundFX.playClick();
+                setUse2DFallback((v) => !v);
+              }}
+              title="Ganti tampilan WebGL 3D atau 3D Ringan"
+              className="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-300 bg-white/95 px-2.5 text-xs font-extrabold text-slate-800 shadow-md hover:bg-sky-50 sm:h-10 sm:gap-1.5 sm:px-3"
+            >
+              {use2DFallback ? (
+                <>
+                  <Box className="h-4 w-4 text-sky-700" aria-hidden="true" />
+                  <span className="sm:hidden">WebGL</span>
+                  <span className="hidden sm:inline">WebGL 3D</span>
+                </>
+              ) : (
+                <>
+                  <Layers className="h-4 w-4 text-sky-700" aria-hidden="true" />
+                  <span className="sm:hidden">Ringan</span>
+                  <span className="hidden sm:inline">Mode Ringan</span>
+                </>
+              )}
+            </button>
+          ) : (
+            <span
+              title="Mode 3D Ringan (Canvas) aktif otomatis karena WebGL tidak aktif di browser ini"
+              className="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-300 bg-white/95 px-2.5 text-xs font-extrabold text-slate-700 shadow-md sm:h-10 sm:gap-1.5 sm:px-3"
+            >
+              <Layers className="h-4 w-4 text-sky-700" aria-hidden="true" />
+              <span className="sm:hidden">3D</span>
+              <span className="hidden sm:inline">3D Ringan</span>
+            </span>
+          )}
 
           <button
             type="button"
@@ -232,7 +321,13 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
                 min={station.minTemp}
                 max={station.maxTemp}
                 value={temperature}
-                onChange={(e) => setTemperature(Number(e.target.value))}
+                onChange={(e) => {
+                  const nextTemp = Number(e.target.value);
+                  setTemperature(nextTemp);
+                  const nextNorm = (nextTemp - station.minTemp) / (station.maxTemp - station.minTemp);
+                  const nextMatter = getMatterStage(station.id, nextTemp).matter;
+                  soundFX.playThermalTick(nextNorm, nextMatter);
+                }}
                 aria-label={`Pengatur suhu ${station.title}`}
                 style={{
                   background: `linear-gradient(90deg, #0284C7 0%, #38BDF8 ${Math.max(15, sliderPercent * 0.5)}%, #F59E0B ${sliderPercent}%, #E2E8F0 ${sliderPercent}%)`,
@@ -255,13 +350,11 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
         </div>
 
         {/* Bottom-left subtle camera hint */}
-        {!use2DFallback && (
-          <div className="pointer-events-none absolute bottom-3 left-3 z-20 hidden sm:block">
-            <span className="rounded-xl border border-slate-300/80 bg-white/92 px-3 py-1.5 text-[11px] font-bold text-slate-700 shadow-xs">
-              Geser layar untuk memutar 3D · Gulir untuk memperbesar
-            </span>
-          </div>
-        )}
+        <div className="pointer-events-none absolute bottom-3 left-3 z-20 hidden sm:block">
+          <span className="rounded-xl border border-slate-300/80 bg-white/92 px-3 py-1.5 text-[11px] font-bold text-slate-700 shadow-xs">
+            Geser layar untuk memutar 3D · Gulir untuk memperbesar
+          </span>
+        </div>
 
         {/* Hotspot Info Popover */}
         {activeHotspot && !questOpen && (
@@ -276,7 +369,10 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => setActiveHotspotId(null)}
+                onClick={() => {
+                  soundFX.playClick();
+                  setActiveHotspotId(null);
+                }}
                 aria-label="Tutup info bagian"
                 className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
               >
@@ -345,8 +441,14 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
           </div>
 
           {/* 2. Thermal Status & Quick Presets (Slider lives inside the simulation side rail) */}
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-4">
-            <div className="flex items-center justify-between gap-2">
+          <div className="relative rounded-2xl border border-sky-200 bg-sky-50/70 p-4">
+            <div className="absolute -right-2 -top-2.5 z-10">
+              <CuteCardSticker
+                variant={temperature <= 2 ? 'ice' : temperature >= 35 ? 'flame' : 'droplet'}
+                size="sm"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-2 pr-8">
               <div className="flex items-center gap-1.5">
                 {thermalZone.icon}
                 <span className="text-xs font-extrabold text-slate-800">Kondisi Suhu</span>
@@ -373,7 +475,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
                   key={preset.label}
                   type="button"
                   onClick={() => {
-                    soundFX.playTap();
+                    soundFX.playClick();
                     setTemperature(preset.temp);
                   }}
                   className={`rounded-xl border px-2 py-2 text-[11px] font-bold transition-colors ${
@@ -389,8 +491,11 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
           </div>
 
           {/* 3. Real-Time Observation Box */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-600">
+          <div className="relative rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <div className="absolute -right-2 -top-2.5 z-10">
+              <CuteCardSticker variant="atom" size="sm" />
+            </div>
+            <div className="flex items-center justify-between pr-8 text-xs font-bold text-slate-600">
               <span>
                 {STATE_LABEL[station.fromState]} → {STATE_LABEL[station.toState]}
               </span>
@@ -423,7 +528,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({
           <button
             type="button"
             onClick={() => {
-              soundFX.playTap();
+              soundFX.playClick();
               setQuestOpen((o) => !o);
             }}
             className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold shadow-md transition-colors ${

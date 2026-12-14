@@ -88,7 +88,6 @@ const MacroBeforeSvg: React.FC<{ id: PhaseChangeId }> = ({ id }) => {
           <rect x="20" y="54" width="80" height="10" rx="5" fill="#CBD5E1" />
           <rect x="34" y="24" width="28" height="28" rx="5" fill="#BAE6FD" stroke="#0284C7" strokeWidth="2" />
           <rect x="56" y="18" width="28" height="34" rx="5" fill="#E0F2FE" stroke="#0284C7" strokeWidth="2" />
-          {/* Tight particles inside */}
           <circle cx="44" cy="34" r="3" fill="#0369A1" />
           <circle cx="52" cy="34" r="3" fill="#0369A1" />
           <circle cx="44" cy="42" r="3" fill="#0369A1" />
@@ -176,7 +175,6 @@ const MacroAfterSvg: React.FC<{ id: PhaseChangeId }> = ({ id }) => {
         <svg viewBox="0 0 120 76" className="h-16 w-28" aria-hidden="true">
           <rect x="34" y="36" width="52" height="30" rx="6" fill="#E0F2FE" stroke="#0284C7" strokeWidth="2" />
           <rect x="37" y="48" width="46" height="15" rx="3" fill="#0EA5E9" />
-          {/* Rising steam puffs */}
           <g fill="#FFFFFF" stroke="#38BDF8" strokeWidth="1.5">
             <circle cx="46" cy="24" r="7">
               <animate attributeName="cy" values="30;14;30" dur="2.2s" repeatCount="indefinite" />
@@ -195,7 +193,6 @@ const MacroAfterSvg: React.FC<{ id: PhaseChangeId }> = ({ id }) => {
         <svg viewBox="0 0 120 76" className="h-16 w-28" aria-hidden="true">
           <rect x="36" y="16" width="48" height="48" rx="8" fill="#E0F7FF" stroke="#0D9488" strokeWidth="2.5" />
           <rect x="40" y="30" width="40" height="30" rx="4" fill="#99F6E4" />
-          {/* Outer condensation droplets */}
           <circle cx="32" cy="30" r="4" fill="#0284C7" />
           <circle cx="31" cy="44" r="4.5" fill="#0284C7" />
           <circle cx="33" cy="56" r="3.5" fill="#0284C7" />

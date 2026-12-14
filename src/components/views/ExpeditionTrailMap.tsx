@@ -19,6 +19,7 @@ import {
   isStationUnlocked,
 } from '../../data/phaseChanges';
 import { PhaseChangeId } from '../../types/science';
+import { CuteCardSticker } from '../common/CuteCardSticker';
 import { StationIllustration } from '../common/ScienceIcons';
 
 interface ExpeditionTrailMapProps {
@@ -86,10 +87,13 @@ export const ExpeditionTrailMap: React.FC<ExpeditionTrailMapProps> = ({
   return (
     <section
       aria-labelledby="peta-stasiun-heading"
-      className="relative overflow-hidden rounded-3xl border border-sky-200/90 bg-white/95 p-4 shadow-md sm:p-6"
+      className="relative rounded-3xl border border-sky-200/90 bg-white/95 p-4 shadow-md sm:p-6"
     >
+      <div className="absolute -right-2 -top-3 z-20">
+        <CuteCardSticker variant="ice" size="md" />
+      </div>
       {/* Header + Progress Pill */}
-      <div className="flex flex-col justify-between gap-3 pb-4 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-3 pb-4 pr-10 sm:flex-row sm:items-end">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-800">
             <MapPin className="h-4 w-4 text-orange-600" aria-hidden="true" />

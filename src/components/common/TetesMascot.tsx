@@ -32,7 +32,7 @@ const VIEW_TIPS: Record<AppView, { mood: TetesMood; lines: string[] }> = {
   capaian: {
     mood: 'curious',
     lines: [
-      'Di sini kamu bisa melihat misi belajar kita, atau pakai Ringkasan Guru!',
+      'Di sini kamu bisa melihat capaian dan tujuan belajar kita di setiap misi!',
       'Selesaikan semua 6 stasiun di Lab 3D untuk mengumpulkan seluruh lencana!',
     ],
   },
@@ -106,7 +106,7 @@ export const TetesMascot: React.FC<TetesMascotProps> = ({
       : tempReaction?.text ?? baseTips.lines[tipIndex % baseTips.lines.length];
 
   const handleInteract = () => {
-    soundFX.playTap();
+    soundFX.playTetesChirp(activeMood);
     setBubbleOpen(true);
     setTipIndex((prev) => prev + 1);
     const cycle: TetesMood[] = ['happy', 'curious', 'cold', 'hot'];
@@ -302,7 +302,10 @@ export const TetesMascot: React.FC<TetesMascotProps> = ({
         <div className="pointer-events-auto relative rounded-2xl border border-sky-200 bg-white/95 p-3.5 pr-8 shadow-lg">
           <button
             type="button"
-            onClick={() => setBubbleOpen(false)}
+            onClick={() => {
+              soundFX.playClick();
+              setBubbleOpen(false);
+            }}
             aria-label="Tutup pesan Tetes"
             className="absolute right-2 top-2 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >

@@ -11,6 +11,7 @@ import {
   createSoftParticleTexture,
   createWoodBenchTexture,
 } from './labTextures';
+import { probeWebgl2Support } from './webglSupport';
 
 interface LabCanvas3DProps {
   station: PhaseChangeStation;
@@ -61,21 +62,6 @@ function computeThermalColors(temp: number, outSky: THREE.Color, outParticle: TH
   }
 }
 
-function detectSoftwareGl(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return true;
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
-    const gpu = String(gl.getParameter(param));
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-  } catch {
-    return true;
-  }
-}
-
 export const LabCanvas3D: React.FC<LabCanvas3DProps> = ({
   station,
   temperature,
@@ -115,12 +101,18 @@ export const LabCanvas3D: React.FC<LabCanvas3DProps> = ({
     const container = mountRef.current;
     if (!container) return;
 
-    const isSoftwareGl = detectSoftwareGl();
+    const webglProbe = probeWebgl2Support();
+    if (!webglProbe.supported) {
+      fallbackRef.current();
+      return;
+    }
+
+    const isSoftwareGl = webglProbe.isSoftwareGl;
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: !isSoftwareGl,
-        powerPreference: 'high-performance',
+        powerPreference: webglProbe.preferHighPerformance ? 'high-performance' : 'default',
       });
     } catch {
       fallbackRef.current();
@@ -283,17 +275,18 @@ export const LabCanvas3D: React.FC<LabCanvas3DProps> = ({
     pedestalGroup.add(contactShadow);
     scene.add(pedestalGroup);
 
-    // Thermal background ambient particles (frost crystals when cold, shimmer motes when hot)
+    // Thermal background ambient particles
     const bgParticleMat = new THREE.MeshStandardMaterial({
       color: 0xbae6fd,
       roughness: 0.3,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.72,
     });
+    const bgCount = 24;
     const bgMolecules = new THREE.InstancedMesh(
       new THREE.OctahedronGeometry(0.1, 1),
       bgParticleMat,
-      24,
+      bgCount,
     );
     bgMolecules.frustumCulled = false;
     scene.add(bgMolecules);
@@ -597,10 +590,10 @@ export const LabCanvas3D: React.FC<LabCanvas3DProps> = ({
       bgParticleMat.color.lerp(_targetParticleColor, dampAlpha);
 
       const driftDir = curTemp <= 4 ? -1 : curTemp >= 35 ? 1 : 0.15;
-      for (let i = 0; i < 24; i++) {
-        const ang = (i / 24) * Math.PI * 2 + elapsed * 0.07;
+      for (let i = 0; i < bgCount; i++) {
+        const ang = (i / bgCount) * Math.PI * 2 + elapsed * 0.07;
         const dist = 4.6 + (i % 4) * 1.15;
-        const cycle = ((elapsed * 0.12 * driftDir + i / 24) % 1 + 1) % 1;
+        const cycle = ((elapsed * 0.12 * driftDir + i / bgCount) % 1 + 1) % 1;
         const yPos = 0.4 + cycle * 3.4;
         bgDummy.position.set(Math.cos(ang) * dist, yPos, Math.sin(ang) * dist);
         bgDummy.rotation.set(elapsed * 0.3 + i, elapsed * 0.2, 0);
@@ -715,12 +708,19 @@ export const LabCanvas3D: React.FC<LabCanvas3DProps> = ({
                 type="button"
                 onClick={() => onSelectHotspot(isSelected ? '' : spot.id)}
                 style={{ left: 0, top: 0, opacity: 0 }}
-                className={`pointer-events-auto absolute flex items-center rounded-xl border px-2.5 py-1 text-[11px] font-extrabold shadow-md transition-colors whitespace-nowrap sm:px-3 sm:py-1.5 sm:text-xs ${
+                className={`pointer-events-auto absolute flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-extrabold shadow-md transition-colors whitespace-nowrap sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs ${
                   isSelected
                     ? 'border-sky-800 bg-sky-700 text-white'
                     : 'border-slate-300 bg-white/95 text-slate-900 hover:border-sky-500 hover:bg-sky-50'
                 }`}
               >
+                <span
+                  className={`inline-flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-extrabold ${
+                    isSelected ? 'bg-white text-sky-800' : 'bg-sky-100 text-sky-800'
+                  }`}
+                >
+                  ?
+                </span>
                 <span>{spot.label}</span>
               </button>
             </React.Fragment>

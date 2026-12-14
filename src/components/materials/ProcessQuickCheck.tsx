@@ -51,7 +51,7 @@ export const ProcessQuickCheck: React.FC<ProcessQuickCheckProps> = ({
           <button
             type="button"
             onClick={() => {
-              soundFX.playTap();
+              soundFX.playClick();
               onNextProcess();
             }}
             className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-extrabold text-white hover:bg-sky-700 sm:self-auto"

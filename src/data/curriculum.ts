@@ -2,14 +2,12 @@ import { LearningMilestone, MatterStateInfo } from '../types/science';
 
 export const LEARNING_OUTCOME_CP = {
   student: {
-    heading: 'Misi Penjelajah Sains',
-    summary:
-      'Kamu akan menyelidiki bagaimana benda padat, cair, dan gas di sekitarmu bisa berubah wujud dan bentuk saat dipanaskan atau didinginkan.',
+    heading: 'Capaian Pembelajaran',
+    summary: 'Murid dalam pembelajaran mampu menyimpulkan proses perubahan wujud zat.',
   },
   teacher: {
-    heading: 'Misi Penjelajah Sains',
-    summary:
-      'Peserta didik mengidentifikasi wujud zat (padat, cair, gas), menganalisis proses perubahan wujud zat akibat penyerapan atau pelepasan kalor, serta mengaitkannya dengan peristiwa sehari-hari melalui pengamatan dan eksperimen sederhana.',
+    heading: 'Capaian Pembelajaran (CP)',
+    summary: 'Murid dalam pembelajaran mampu menyimpulkan proses perubahan wujud zat.',
   },
 };
 
@@ -17,38 +15,62 @@ export const LEARNING_MILESTONES: LearningMilestone[] = [
   {
     id: 'tp-1',
     code: 'TP 1',
-    studentTitle: 'Kenali 3 Wujud Benda & Sifatnya',
+    studentTitle: 'Identifikasi Perubahan Wujud',
     studentSummary:
-      'Membedakan benda padat, cair, dan gas dengan melihat gerak partikel penyusunnya serta bentuknya di berbagai wadah.',
-    teacherTitle: 'Karakteristik Wujud Zat (Padat, Cair, Gas)',
+      'Murid mampu mengidentifikasi jenis perubahan wujud benda melalui contoh sehari-hari.',
+    teacherTitle: 'Identifikasi Perubahan Wujud Benda',
     teacherSummary:
-      'Mendeskripsikan susunan partikel, ketetapan bentuk, dan volume pada zat padat, cair, dan gas melalui model visual interaktif.',
+      'Murid mampu mengidentifikasi jenis perubahan wujud benda melalui contoh sehari-hari.',
     targetView: 'materi',
     actionLabel: 'Buka Bahan Ajar',
   },
   {
     id: 'tp-2',
     code: 'TP 2',
-    studentTitle: 'Amati Pengaruh Panas & Dingin',
+    studentTitle: 'Bandingkan Dua Fenomena',
     studentSummary:
-      'Membuktikan di Lab 3D bagaimana suhu panas atau dingin membuat benda mencair, membeku, menguap, mengembun, menyublim, dan mengkristal.',
-    teacherTitle: 'Simulasi Peran Kalor dalam Perubahan Wujud',
+      'Murid mampu membandingkan dua fenomena perubahan wujud dan menjelaskan persamaan atau perbedaannya.',
+    teacherTitle: 'Perbandingan Fenomena Perubahan Wujud',
     teacherSummary:
-      'Mendemonstrasikan hubungan antara kenaikan/penurunan suhu (penyerapan & pelepasan energi kalor) terhadap transisi enam wujud zat.',
-    targetView: 'lab',
-    actionLabel: 'Masuk Lab 3D',
+      'Murid mampu membandingkan dua fenomena perubahan wujud dan menjelaskan persamaan atau perbedaannya.',
+    targetView: 'materi',
+    actionLabel: 'Pelajari Prosesnya',
   },
   {
     id: 'tp-3',
     code: 'TP 3',
-    studentTitle: 'Pecahkan Misteri Sehari-hari',
+    studentTitle: 'Pengaruh Menerima & Melepas Kalor',
     studentSummary:
-      'Menghubungkan hasil percobaan dengan kejadian nyata seperti es mencair, embun pagi di gelas, dan kapur barus yang mengecil.',
-    teacherTitle: 'Kontekstualisasi & Evaluasi Detektif Sains',
+      'Murid mampu menentukan perubahan pada benda sebelum dan sesudah menerima atau melepaskan kalor.',
+    teacherTitle: 'Peran Kalor Sebelum & Sesudah Perubahan',
     teacherSummary:
-      'Mengaplikasikan konsep perubahan wujud zat untuk memecahkan persoalan kontekstual melalui tantangan interaktif per fenomena.',
+      'Murid mampu menentukan perubahan pada benda sebelum dan sesudah menerima atau melepaskan kalor.',
     targetView: 'lab',
-    actionLabel: 'Coba Tantangan',
+    actionLabel: 'Uji di Lab 3D',
+  },
+  {
+    id: 'tp-4',
+    code: 'TP 4',
+    studentTitle: 'Telaah Bukti Pengamatan',
+    studentSummary:
+      'Murid mampu menelaah pernyataan tentang perubahan wujud berdasarkan bukti dari pengamatannya.',
+    teacherTitle: 'Analisis Pernyataan Berbasis Bukti',
+    teacherSummary:
+      'Murid mampu menelaah pernyataan tentang perubahan wujud berdasarkan bukti dari pengamatannya.',
+    targetView: 'lab',
+    actionLabel: 'Amati Simulasi 3D',
+  },
+  {
+    id: 'tp-5',
+    code: 'TP 5',
+    studentTitle: 'Buktikan Penjelasan Ilmiah',
+    studentSummary:
+      'Murid mampu membuktikan penjelasan ilmiah tentang fenomena perubahan wujud secara lisan atau tertulis.',
+    teacherTitle: 'Pembuktian Ilmiah Lisan & Tertulis',
+    teacherSummary:
+      'Murid mampu membuktikan penjelasan ilmiah tentang fenomena perubahan wujud secara lisan atau tertulis.',
+    targetView: 'lab',
+    actionLabel: 'Coba Tantangan Kilat',
   },
 ];
 
