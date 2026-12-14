@@ -80,7 +80,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
                 Profil Pengembang
               </h2>
               <p className="text-xs font-bold text-sky-700 sm:text-sm">
-                ADVEN MATTER · Ekspedisi Wujud Benda
+                ADVEN MATTER · Perubahan Wujud Benda
               </p>
             </div>
           </div>

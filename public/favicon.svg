@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ADVEN MATTER">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0EA5E9" />
+      <stop offset="1" stop-color="#0891B2" />
+    </linearGradient>
+    <linearGradient id="liquid" x1="32" y1="37" x2="32" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE68A" />
+      <stop offset="1" stop-color="#F59E0B" />
+    </linearGradient>
+    <clipPath id="flask">
+      <path d="M28 9v13L17.5 42.5A7.5 7.5 0 0 0 24 54h16a7.5 7.5 0 0 0 6.5-11.5L36 22V9Z" />
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)" />
+  <circle cx="14" cy="17" r="4" fill="#BAE6FD" opacity=".6" />
+  <circle cx="51" cy="14" r="2.5" fill="#E0F2FE" opacity=".8" />
+  <circle cx="50" cy="48" r="2" fill="#A5F3FC" opacity=".8" />
+  <path d="M28 9v13L17.5 42.5A7.5 7.5 0 0 0 24 54h16a7.5 7.5 0 0 0 6.5-11.5L36 22V9" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <g clip-path="url(#flask)">
+    <rect x="15" y="37" width="34" height="20" fill="url(#liquid)" />
+    <circle cx="27" cy="45" r="2.6" fill="#FFFBEB" fill-opacity=".9" />
+    <circle cx="36" cy="49" r="3.2" fill="#FFFBEB" fill-opacity=".9" />
+    <circle cx="42" cy="43" r="1.6" fill="#FFFBEB" fill-opacity=".85" />
+  </g>
+  <path d="M26 9h12" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+  <path d="m40 31 1.2 2.8L44 35l-2.8 1.2L40 39l-1.2-2.8L36 35l2.8-1.2L40 31Z" fill="#FDE68A" />
+</svg>
