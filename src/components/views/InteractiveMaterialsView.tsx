@@ -1,5 +1,16 @@
 import React, { useState } from 'react';
-import { ArrowRight, Flame, Snowflake, FlaskConical, Lock } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Flame,
+  FlaskConical,
+  Layers,
+  Lightbulb,
+  Lock,
+  Microscope,
+  Snowflake,
+  XCircle,
+} from 'lucide-react';
 import { MATTER_STATES } from '../../data/curriculum';
 import {
   PHASE_CHANGE_STATIONS,
@@ -259,6 +270,21 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
                   Volume: <strong className="text-slate-900">{activeMatter.volumeRule}</strong>
                 </span>
               </div>
+              <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {activeMatter.characteristics.map((characteristic) => (
+                  <div
+                    key={characteristic.label}
+                    className="rounded-xl border border-sky-100 bg-sky-50/60 px-3 py-2"
+                  >
+                    <dt className="text-[11px] font-extrabold uppercase tracking-wide text-sky-700">
+                      {characteristic.label}
+                    </dt>
+                    <dd className="mt-0.5 text-xs font-semibold text-slate-800">
+                      {characteristic.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
 
@@ -436,6 +462,91 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
             </div>
           </div>
 
+          {/* Scientific Explanation & Particle Story */}
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-sky-200/80 bg-white p-4">
+              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-sky-700">
+                <Microscope className="h-4 w-4" aria-hidden="true" />
+                <span>Penjelasan Ilmiah</span>
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                {activeChange.scienceDetail}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-sky-200/80 bg-white p-4">
+              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-sky-700">
+                <Layers className="h-4 w-4" aria-hidden="true" />
+                <span>Cerita Partikel</span>
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                {activeChange.particleStory}
+              </p>
+            </div>
+          </div>
+
+          {/* Key Facts, Misconception, Applications */}
+          <div className="mt-4 grid gap-3 lg:grid-cols-3">
+            <div className="rounded-2xl border border-amber-200/90 bg-amber-50/70 p-4">
+              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-amber-800">
+                <Lightbulb className="h-4 w-4" aria-hidden="true" />
+                <span>Fakta Sains</span>
+              </p>
+              <ul className="mt-2 space-y-2">
+                {activeChange.keyFacts.map((fact) => (
+                  <li key={fact} className="flex gap-2 text-xs leading-relaxed text-slate-800">
+                    <span
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"
+                      aria-hidden="true"
+                    />
+                    <span>{fact}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-rose-200/90 bg-rose-50/60 p-4">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-rose-800">
+                Miskonsepsi vs Fakta
+              </p>
+              <div className="mt-2 space-y-2 text-xs leading-relaxed">
+                <p className="flex gap-2 text-slate-800">
+                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" aria-hidden="true" />
+                  <span>
+                    <strong className="font-bold text-rose-900">Mitos: </strong>
+                    {activeChange.misconception.myth}
+                  </span>
+                </p>
+                <p className="flex gap-2 text-slate-800">
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong className="font-bold text-emerald-800">Fakta: </strong>
+                    {activeChange.misconception.truth}
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-emerald-200/90 bg-emerald-50/60 p-4">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-emerald-800">
+                Penerapan di Kehidupan
+              </p>
+              <ul className="mt-2 space-y-2">
+                {activeChange.applications.map((application) => (
+                  <li key={application} className="flex gap-2 text-xs leading-relaxed text-slate-800">
+                    <FlaskConical
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600"
+                      aria-hidden="true"
+                    />
+                    <span>{application}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
           <PhaseProcessVisualizer processId={activeChange.id} />
 
           <ProcessQuickCheck
@@ -446,6 +557,73 @@ export const InteractiveMaterialsView: React.FC<InteractiveMaterialsViewProps> =
               if (nextStation) setSelectedChangeId(nextStation.id);
             }}
           />
+        </section>
+
+        {/* Summary Table: 6 Phase Changes */}
+        <section className="relative min-w-0 rounded-3xl border border-sky-200 bg-white/95 p-4 shadow-sm sm:p-8">
+          <div className="absolute -right-2 -top-2.5 z-20">
+            <CuteCardSticker variant="atom" size="sm" />
+          </div>
+          <div className="pr-10">
+            <h2 className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl">
+              Ringkasan 6 Perubahan Wujud
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Gunakan tabel ini untuk membandingkan arah perubahan wujud, aliran kalor, dan contohnya.
+            </p>
+          </div>
+
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-sky-100">
+            <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
+              <thead className="bg-sky-50 text-sky-900">
+                <tr>
+                  <th scope="col" className="px-3 py-2.5 font-extrabold">
+                    No
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 font-extrabold">
+                    Proses
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 font-extrabold">
+                    Wujud Awal → Akhir
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 font-extrabold">
+                    Aliran Kalor
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 font-extrabold">
+                    Contoh Utama
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {PHASE_CHANGE_STATIONS.map((station, idx) => (
+                  <tr
+                    key={station.id}
+                    className="border-t border-sky-100 odd:bg-white even:bg-sky-50/40"
+                  >
+                    <td className="px-3 py-2.5 font-bold text-slate-500">{idx + 1}</td>
+                    <td className="px-3 py-2.5 font-extrabold text-slate-900">{station.title}</td>
+                    <td className="px-3 py-2.5 font-semibold capitalize text-slate-700">
+                      {station.fromState} → {station.toState}
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <span
+                        className={`inline-flex rounded-lg px-2 py-0.5 text-[11px] font-extrabold ${
+                          station.heatFlow === 'menyerap'
+                            ? 'bg-orange-100 text-orange-800'
+                            : 'bg-sky-100 text-sky-800'
+                        }`}
+                      >
+                        {station.heatLabel}
+                      </span>
+                    </td>
+                    <td className="px-3 py-2.5 text-slate-700">
+                      {station.everydayExamples[0]?.title}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       </div>
     </main>

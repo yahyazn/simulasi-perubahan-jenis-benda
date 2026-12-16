@@ -18,6 +18,10 @@ export interface MatterStateInfo {
   particleBehavior: string;
   shapeRule: string;
   volumeRule: string;
+  characteristics: {
+    label: string;
+    value: string;
+  }[];
   everydayObjects: {
     name: string;
     detail: string;
@@ -82,6 +86,14 @@ export interface PhaseChangeStation {
     title: string;
     explanation: string;
   }[];
+  scienceDetail: string;
+  particleStory: string;
+  keyFacts: string[];
+  misconception: {
+    myth: string;
+    truth: string;
+  };
+  applications: string[];
   hotspots: SimulationHotspot[];
   badgeTitle: string;
   badgeIcon: 'sun-ice' | 'snowflake' | 'steam' | 'droplet' | 'crystal-air' | 'frost-gem';

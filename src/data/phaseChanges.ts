@@ -29,6 +29,31 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         title: 'Mentega di Wajan Panas',
         explanation: 'Mentega padat cepat mencair ketika menerima panas dari api kompor.',
       },
+      {
+        title: 'Es Balok di Dalam Minuman',
+        explanation: 'Es balok menyerap panas dari minuman dan udara sehingga permukaannya mencair menjadi air.',
+      },
+      {
+        title: 'Lilin di Atas Kue',
+        explanation: 'Lilin padat meleleh menjadi cairan saat menerima panas dari api sumbu.',
+      },
+    ],
+    scienceDetail:
+      'Mencair terjadi karena benda padat menerima energi panas (kalor) sehingga suhunya naik. Pada titik leleh, ikatan antpartikel padat melemah dan partikel mulai dapat bergeser. Es murni mencair pada 0°C, sedangkan mentega dan cokelat mencair pada suhu yang lebih rendah.',
+    particleStory:
+      'Partikel padat yang semula berbaris rapat dan hanya bergetar di tempat mendapat energi panas. Getarannya makin kuat, ikatan antpartikel melemah, lalu partikel dapat berpindah mengikuti bentuk wadah.',
+    keyFacts: [
+      'Es murni mencair pada suhu 0°C; di atas suhu itu es berubah menjadi air.',
+      'Mencair membutuhkan kalor, bukan mengeluarkan kalor.',
+      'Benda berbeda memiliki titik leleh berbeda, misalnya cokelat meleleh pada suhu ruang yang hangat.',
+    ],
+    misconception: {
+      myth: 'Benda mencair karena mengeluarkan panas ke udara.',
+      truth: 'Mencair terjadi karena benda menyerap panas dari lingkungan atau sumber panas.',
+    },
+    applications: [
+      'Peleburan logam di industri untuk membuat perhiasan dan suku cadang mesin.',
+      'Pembuatan es lilin dan cokelat cetak yang dicetak dalam keadaan cair lalu didinginkan.',
     ],
     hotspots: [
       {
@@ -228,6 +253,31 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         title: 'Cairan Lilin yang Mendingin',
         explanation: 'Tetesan lilin cair yang jatuh ke meja cepat mengeras kembali saat suhunya turun.',
       },
+      {
+        title: 'Air di dalam Cetakan Es',
+        explanation: 'Air cair melepaskan panas ke freezer hingga suhunya di bawah 0°C dan berubah menjadi es padat.',
+      },
+      {
+        title: 'Es Lilin yang Mengeras',
+        explanation: 'Lilin cair yang didinginkan kembali mengeras menjadi lilin padat.',
+      },
+    ],
+    scienceDetail:
+      'Membeku adalah kebalikan mencair: zat cair melepaskan kalor sehingga suhunya turun dan partikelnya makin lambat bergerak. Pada titik beku, partikel tersusun rapat membentuk struktur padat. Air membeku pada 0°C, sedangkan lilin membeku pada suhu yang lebih rendah.',
+    particleStory:
+      'Partikel cair yang semula bebas bergeser kehilangan energi panas. Gerakannya melambat, jaraknya makin rapat, lalu partikel terkunci dalam susunan teratur sehingga zat menjadi padat dan bentuknya tetap.',
+    keyFacts: [
+      'Air membeku pada 0°C dan mengembang saat menjadi es sehingga es lebih ringan dari air.',
+      'Membeku melepaskan kalor ke lingkungan yang lebih dingin.',
+      'Titik beku suatu zat sama dengan titik lelehnya pada tekanan normal.',
+    ],
+    misconception: {
+      myth: 'Air membeku karena freezer menambahkan "dingin" ke dalam air.',
+      truth: 'Freezer menyerap panas dari air; saat air melepaskan cukup banyak kalor, air membeku.',
+    },
+    applications: [
+      'Freezer dan kulkas untuk mengawetkan makanan dengan membekukan air di dalamnya.',
+      'Pembuatan es batu, es krim, dan es lilin di industri makanan.',
     ],
     hotspots: [
       {
@@ -427,6 +477,31 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         title: 'Air Mendidih di Ketel',
         explanation: 'Saat dipanaskan sampai 100°C, gelembung uap naik dan keluar lewat corong ketel.',
       },
+      {
+        title: 'Air di Kulit Tangan Mengering',
+        explanation: 'Setelah mencuci tangan, air di kulit menyerap panas tubuh dan udara lalu menguap menjadi uap air.',
+      },
+      {
+        title: 'Air di Dalam Panci Berkurang',
+        explanation: 'Saat direbus, sebagian air menyerap panas kompor dan berubah menjadi uap yang keluar dari panci.',
+      },
+    ],
+    scienceDetail:
+      'Menguap terjadi saat zat cair menyerap kalor hingga partikelnya cukup energik untuk lepas dari permukaan menjadi gas. Penguapan dapat terjadi bahkan di bawah titik didih, misalnya baju basah yang kering di bawah matahari. Saat air mencapai 100°C pada tekanan normal, penguapan berlangsung cepat di seluruh bagian air dan disebut mendidih.',
+    particleStory:
+      'Partikel air yang semula saling bergeser di dalam wadah mendapat energi panas. Partikel yang paling banyak menerima panas bergerak sangat cepat dan lepas dari permukaan, lalu terbang bebas di udara sebagai uap air (gas).',
+    keyFacts: [
+      'Air mendidih pada 100°C di tekanan udara normal (1 atmosfer).',
+      'Penguapan menyerap kalor, sehingga kulit terasa sejuk saat terkena alkohol atau parfum yang menguap.',
+      'Penguapan dapat terjadi di suhu berapa pun, tetapi makin cepat bila suhu tinggi dan permukaan air luas.',
+    ],
+    misconception: {
+      myth: 'Air hanya bisa menguap saat mendidih.',
+      truth: 'Air dapat menguap pada suhu ruang, misalnya genangan air yang kering di bawah sinar matahari.',
+    },
+    applications: [
+      'Menjemur pakaian dan mengeringkan rambut dengan hembusan udara hangat.',
+      'Proses penyulingan (distilasi) untuk memisahkan air dari garam atau bahan lain.',
     ],
     hotspots: [
       {
@@ -626,6 +701,31 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         title: 'Embun Pagi di Daun',
         explanation: 'Uap air malam hari mendingin menjelang pagi sehingga menempel sebagai titik air di daun.',
       },
+      {
+        title: 'Kaca Mobil Berembun di Pagi Hari',
+        explanation: 'Uap air hangat di dalam mobil melepas panas saat menyentuh kaca dingin lalu menjadi titik-titik air.',
+      },
+      {
+        title: 'Tutup Panci Berair',
+        explanation: 'Uap air panas dari masakan naik, menyentuh tutup panci yang lebih dingin, lalu mengembun menjadi tetesan air.',
+      },
+    ],
+    scienceDetail:
+      'Mengembun adalah perubahan gas menjadi cair karena gas melepaskan kalor saat bersentuhan dengan permukaan yang lebih dingin. Uap air di udara berubah menjadi titik-titik air pada kaca, gelas, atau daun yang suhunya lebih rendah.',
+    particleStory:
+      'Partikel uap air yang melayang bebas kehilangan energi panas ketika menyentuh permukaan dingin. Gerakannya melambat, jaraknya merapat, dan partikel saling berkumpul membentuk titik-titik air cair.',
+    keyFacts: [
+      'Mengembun melepaskan kalor ke permukaan yang lebih dingin.',
+      'Udara mengandung uap air yang tidak terlihat; embun membuktikan keberadaannya.',
+      'Titik embun adalah suhu saat uap air mulai mengembun di permukaan.',
+    ],
+    misconception: {
+      myth: 'Titik air di luar gelas es berasal dari es yang merembes menembus kaca.',
+      truth: 'Titik air berasal dari uap air di udara yang mengembun saat menyentuh dinding gelas yang dingin.',
+    },
+    applications: [
+      'Proses penyulingan air minum dan pemisahan uap di industri.',
+      'Cara kerja dehumidifier (pengering udara) yang menangkap uap air menjadi cairan.',
     ],
     hotspots: [
       {
@@ -825,6 +925,31 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         title: 'Es Kering (Dry Ice) di Panggung',
         explanation: 'Es kering mengeluarkan kabut putih tebal tanpa meninggalkan genangan air cair.',
       },
+      {
+        title: 'Pewangi Ruangan Padat Menghilang',
+        explanation: 'Pewangi ruangan padat mengecil perlahan karena partikelnya langsung menjadi gas beraroma tanpa menjadi cair.',
+      },
+      {
+        title: 'Es Kering yang Menyusut di Wadah',
+        explanation: 'Es kering yang dibiarkan di wadah terbuka makin kecil dan habis tanpa meninggalkan air di dasar wadah.',
+      },
+    ],
+    scienceDetail:
+      'Menyublim adalah perubahan padat menjadi gas tanpa melalui wujud cair. Peristiwa ini terjadi pada zat yang memiliki tekanan uap cukup tinggi pada suhu tertentu, seperti kapur barus dan es kering (karbon dioksida padat). Zat menyerap kalor dari lingkungan.',
+    particleStory:
+      'Partikel padat di permukaan zat menyerap panas dari udara. Energi itu cukup untuk melepaskan partikel dari ikatannya tanpa meleleh, sehingga partikel langsung melompat ke udara menjadi gas.',
+    keyFacts: [
+      'Kapur barus dan es kering menyublim tanpa meninggalkan cairan.',
+      'Menyublim menyerap kalor dari lingkungan sehingga zat terasa mendingin.',
+      'Es kering adalah karbon dioksida padat dengan suhu sekitar -78°C.',
+    ],
+    misconception: {
+      myth: 'Kapur barus di lemari mencair lalu menguap sehingga baju basah.',
+      truth: 'Kapur barus menyublim langsung dari padat ke gas sehingga tidak ada cairan yang membasahi baju.',
+    },
+    applications: [
+      'Pengharum ruangan padat dan kamper untuk mengusir serangga.',
+      'Es kering untuk efek kabut panggung dan pengiriman makanan beku.',
     ],
     hotspots: [
       {
@@ -1024,6 +1149,31 @@ export const PHASE_CHANGE_STATIONS: PhaseChangeStation[] = [
         title: 'Kristal Salju di Langit Dingin',
         explanation: 'Uap air di awan yang sangat dingin berubah langsung menjadi keping salju bersudut enam.',
       },
+      {
+        title: 'Embun Beku di Rumput Pagi Hari',
+        explanation: 'Uap air di udara yang sangat dingin melepaskan panas dan langsung menempel sebagai kristal embun beku di rumput.',
+      },
+      {
+        title: 'Lapisan Es pada Kaca Jendela',
+        explanation: 'Uap air di dalam ruangan menyentuh kaca jendela yang sangat dingin lalu langsung membentuk kristal es.',
+      },
+    ],
+    scienceDetail:
+      'Mengkristal (deposisi) adalah perubahan gas menjadi padat tanpa melalui wujud cair. Peristiwa ini terjadi saat gas melepaskan kalor secara cepat ke lingkungan yang sangat dingin, sehingga partikel langsung tersusun menjadi kristal. Contohnya pembentukan bunga es dan salju.',
+    particleStory:
+      'Partikel gas yang bergerak bebas kehilangan energi panas dengan cepat saat bersentuhan dengan suhu sangat dingin. Partikel langsung melekat dan tersusun rapi membentuk susunan kristal padat.',
+    keyFacts: [
+      'Mengkristal adalah kebalikan menyublim.',
+      'Salju dan bunga es terbentuk langsung dari uap air tanpa melalui fase cair.',
+      'Bentuk kristal salju umumnya bersudut enam karena susunan partikel air yang teratur.',
+    ],
+    misconception: {
+      myth: 'Salju terbentuk dari hujan yang membeku menjadi es.',
+      truth: 'Salju terbentuk langsung dari uap air di awan yang sangat dingin melalui proses mengkristal.',
+    },
+    applications: [
+      'Pembentukan bunga es di freezer untuk menjaga suhu dingin.',
+      'Pembuatan kristal salju buatan dan pemurnian zat melalui kristalisasi di laboratorium.',
     ],
     hotspots: [
       {

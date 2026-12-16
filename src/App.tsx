@@ -4,6 +4,7 @@ import { TetesMascot } from './components/common/TetesMascot';
 import { TopNav } from './components/common/TopNav';
 import { BadgesModal } from './components/modals/BadgesModal';
 import { DeveloperProfileModal } from './components/modals/DeveloperProfileModal';
+import { UsageGuideModal } from './components/modals/UsageGuideModal';
 import { ExpeditionMapView } from './components/views/ExpeditionMapView';
 import { InteractiveMaterialsView } from './components/views/InteractiveMaterialsView';
 import { LearningGoalsView } from './components/views/LearningGoalsView';
@@ -37,6 +38,7 @@ export default function App() {
   const [activeStationId, setActiveStationId] = useState<PhaseChangeId>('mencair');
   const [badgesOpen, setBadgesOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [progress, setProgress] = useState<SavedProgress>(() => loadProgress());
 
   useEffect(() => {
@@ -74,6 +76,7 @@ export default function App() {
         activeView={activeView}
         onNavigate={(view) => setActiveView(view)}
         onOpenBadges={() => setBadgesOpen(true)}
+        onOpenUsageGuide={() => setGuideOpen(true)}
         onOpenDeveloperProfile={() => setProfileOpen(true)}
       />
 
@@ -114,7 +117,7 @@ export default function App() {
       )}
 
       {/* Floating Tetes Mascot on non-lab pages (Lab uses inline Tetes inside its dedicated panel) */}
-      {activeView !== 'lab' && !badgesOpen && !profileOpen && (
+      {activeView !== 'lab' && !badgesOpen && !profileOpen && !guideOpen && (
         <TetesMascot activeView={activeView} variant="floating" />
       )}
 
@@ -130,6 +133,8 @@ export default function App() {
         isOpen={profileOpen}
         onClose={() => setProfileOpen(false)}
       />
+
+      <UsageGuideModal isOpen={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   );
 }

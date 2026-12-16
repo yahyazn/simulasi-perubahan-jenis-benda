@@ -84,6 +84,13 @@ export const MATTER_STATES: MatterStateInfo[] = [
       'Partikel benda padat tersusun sangat rapat dan hanya bergetar kecil di tempatnya.',
     shapeRule: 'Bentuk tidak berubah meski dipindah ke wadah berbeda.',
     volumeRule: 'Isi atau volumenya selalu tetap.',
+    characteristics: [
+      { label: 'Jarak Partikel', value: 'Sangat rapat dan teratur' },
+      { label: 'Gerak Partikel', value: 'Bergetar di tempat, tidak berpindah' },
+      { label: 'Kompresibilitas', value: 'Sulit dimampatkan' },
+      { label: 'Bentuk', value: 'Tetap, tidak mengikuti wadah' },
+      { label: 'Volume', value: 'Tetap' },
+    ],
     everydayObjects: [
       {
         name: 'Es Batu',
@@ -93,6 +100,16 @@ export const MATTER_STATES: MatterStateInfo[] = [
       {
         name: 'Balok Kayu & Batu',
         detail: 'Keras dan kokoh karena partikel penyusunnya saling mengikat kuat.',
+        iconType: 'wood',
+      },
+      {
+        name: 'Batu Kerikil',
+        detail: 'Butiran batu tetap keras dan bentuknya tidak berubah walau dipindah dari piring ke kantong plastik.',
+        iconType: 'wood',
+      },
+      {
+        name: 'Pensil Kayu',
+        detail: 'Pensil mempertahankan bentuk panjangnya karena partikel kayu tersusun rapat dan saling mengikat.',
         iconType: 'wood',
       },
     ],
@@ -106,6 +123,13 @@ export const MATTER_STATES: MatterStateInfo[] = [
       'Partikel benda cair agak renggang sehingga bisa saling bergeser dan mengalir.',
     shapeRule: 'Bentuk selalu mengikuti bentuk gelas, botol, atau mangkuk.',
     volumeRule: 'Isi atau volumenya tetap sama meski wadahnya diganti.',
+    characteristics: [
+      { label: 'Jarak Partikel', value: 'Agak renggang dan tidak teratur' },
+      { label: 'Gerak Partikel', value: 'Bergerak bebas saling bergeser' },
+      { label: 'Kompresibilitas', value: 'Sulit dimampatkan' },
+      { label: 'Bentuk', value: 'Mengikuti bentuk wadah' },
+      { label: 'Volume', value: 'Tetap' },
+    ],
     everydayObjects: [
       {
         name: 'Air Minum',
@@ -116,6 +140,16 @@ export const MATTER_STATES: MatterStateInfo[] = [
         name: 'Sirup & Madu',
         detail: 'Walau ada yang encer dan kental, keduanya tetap benda cair yang bisa dituang.',
         iconType: 'syrup',
+      },
+      {
+        name: 'Kecap & Minyak',
+        detail: 'Keduanya dapat dituang dan bentuknya mengikuti botol atau wadah tempatnya disimpan.',
+        iconType: 'syrup',
+      },
+      {
+        name: 'Air Teh Hangat',
+        detail: 'Teh mengalir mengikuti bentuk gelas dan permukaannya selalu mendatar saat tenang.',
+        iconType: 'water',
       },
     ],
   },
@@ -128,6 +162,13 @@ export const MATTER_STATES: MatterStateInfo[] = [
       'Partikel gas sangat berjauhan, bergerak sangat cepat, dan memantul ke segala arah.',
     shapeRule: 'Bentuk berubah mengisi penuh ruangan atau balon.',
     volumeRule: 'Isi atau volumenya ikut mengembang memenuhi wadah tertutup.',
+    characteristics: [
+      { label: 'Jarak Partikel', value: 'Sangat berjauhan' },
+      { label: 'Gerak Partikel', value: 'Bergerak cepat ke segala arah' },
+      { label: 'Kompresibilitas', value: 'Mudah dimampatkan' },
+      { label: 'Bentuk', value: 'Mengisi seluruh wadah' },
+      { label: 'Volume', value: 'Mengembang memenuhi wadah' },
+    ],
     everydayObjects: [
       {
         name: 'Udara di Balon',
@@ -138,6 +179,16 @@ export const MATTER_STATES: MatterStateInfo[] = [
         name: 'Uap Air Hangat',
         detail: 'Saat air dipanaskan, partikel air terlepas ke udara menjadi gas yang ringan.',
         iconType: 'steam',
+      },
+      {
+        name: 'Asap Dupa',
+        detail: 'Asap menyebar ke seluruh ruangan mengikuti arah angin karena partikelnya bergerak bebas.',
+        iconType: 'steam',
+      },
+      {
+        name: 'Gas Elpiji di Tabung',
+        detail: 'Gas elpiji tidak terlihat, tetapi memenuhi seluruh tabung dan mudah dimampatkan ke ruang kecil.',
+        iconType: 'balloon',
       },
     ],
   },

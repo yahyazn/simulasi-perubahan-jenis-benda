@@ -77,7 +77,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
                 id="dev-profile-modal-title"
                 className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl"
               >
-                Profil Pengembang
+                Profil Peneliti
               </h2>
               <p className="text-xs font-bold text-sky-700 sm:text-sm">
                 ADVEN MATTER · Perubahan Wujud Benda
@@ -93,7 +93,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
                 soundFX.playClick();
                 onClose();
               }}
-              aria-label="Tutup jendela profil pengembang"
+              aria-label="Tutup jendela profil peneliti"
               className="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -141,7 +141,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
                   {!photoFailed ? (
                     <img
                       src="/assets/aistudio/image_615b291c.png"
-                      alt="Foto profil pengembang Aang Kunaifi"
+                      alt="Foto profil peneliti Aang Kunaifi"
                       draggable={false}
                       onError={() => setPhotoFailed(true)}
                       className="h-full w-full object-cover object-top"
@@ -175,7 +175,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
               {/* Name Card */}
               <div className="rounded-2xl border border-sky-200/80 bg-sky-50/65 px-4 py-3.5">
                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">
-                  Nama Pengembang
+                  Nama Peneliti
                 </p>
                 <h3 className="font-display mt-0.5 text-xl font-extrabold text-slate-900">
                   AANG KUNAIFI
@@ -229,7 +229,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
                 aria-hidden="true"
               />
               <span>
-                Ada saran, masukan, atau kendala saat menjelajahi simulasi? Silakan hubungi pengembang.
+                Ada saran, masukan, atau kendala saat menjelajahi simulasi? Silakan hubungi peneliti.
               </span>
             </div>
             <a

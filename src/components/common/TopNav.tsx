@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Award, MoreVertical, User } from 'lucide-react';
+import { Award, BookOpen, MoreVertical, User } from 'lucide-react';
 import { AppView } from '../../types/science';
 import { soundFX } from '../../utils/soundEffects';
 
@@ -7,6 +7,7 @@ interface TopNavProps {
   activeView: AppView;
   onNavigate: (view: AppView) => void;
   onOpenBadges: () => void;
+  onOpenUsageGuide: () => void;
   onOpenDeveloperProfile: () => void;
 }
 
@@ -21,6 +22,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   activeView,
   onNavigate,
   onOpenBadges,
+  onOpenUsageGuide,
   onOpenDeveloperProfile,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -84,7 +86,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Three-dots menu (Lencana Sains & Profil Pengembang) */}
+        {/* Zone 3: Three-dots menu (Lencana Sains, Petunjuk Penggunaan & Profil Peneliti) */}
         <div ref={menuRef} className="relative flex items-center shrink-0">
           <button
             type="button"
@@ -103,7 +105,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           {menuOpen && (
             <div
               role="menu"
-              aria-label="Menu lencana dan profil pengembang"
+              aria-label="Menu lencana, petunjuk penggunaan, dan profil peneliti"
               className="absolute right-0 top-full z-50 mt-2 w-56 origin-top-right rounded-2xl border border-sky-200 bg-white p-1.5 shadow-xl"
             >
               <button
@@ -135,7 +137,23 @@ export const TopNav: React.FC<TopNavProps> = ({
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-700">
                   <User className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span>Profil Pengembang</span>
+                <span>Profil Peneliti</span>
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  soundFX.playClick();
+                  setMenuOpen(false);
+                  onOpenUsageGuide();
+                }}
+                className="mt-0.5 flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-slate-800 transition-colors hover:bg-sky-50 hover:text-sky-800"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span>Petunjuk Penggunaan</span>
               </button>
             </div>
           )}
