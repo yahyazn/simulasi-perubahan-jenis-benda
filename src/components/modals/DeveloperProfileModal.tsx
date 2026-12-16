@@ -3,6 +3,9 @@ import { GraduationCap, IdCard, Mail, MessageSquareHeart, Sparkles, User, X } fr
 import { soundFX } from '../../utils/soundEffects';
 import { CuteCardSticker } from '../common/CuteCardSticker';
 
+const GMAIL_COMPOSE_URL =
+  'https://mail.google.com/mail/?view=cm&fs=1&to=aangkunaifi.23027@unesa.ac.id';
+
 interface DeveloperProfileModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -212,7 +215,10 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
                   <span>E-mail</span>
                 </p>
                 <a
-                  href="mailto:aangkunaifi.23027@unesa.ac.id"
+                  href={GMAIL_COMPOSE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => soundFX.playClick()}
                   className="mt-1 block text-xs font-extrabold text-sky-700 underline decoration-sky-300 underline-offset-2 hover:text-sky-900 sm:text-sm sm:whitespace-nowrap"
                 >
                   aangkunaifi.23027@unesa.ac.id
@@ -233,7 +239,9 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
               </span>
             </div>
             <a
-              href="mailto:aangkunaifi.23027@unesa.ac.id"
+              href={GMAIL_COMPOSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => soundFX.playClick()}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-orange-600 whitespace-nowrap"
             >
